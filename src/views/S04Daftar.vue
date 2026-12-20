@@ -4,9 +4,22 @@
       <!-- Left Hero Banner (Desktop) matching Figma frame 39:1524 -->
       <div class="hidden md:flex flex-col justify-between w-5/12 bg-gradient-to-br from-[#102b50] to-[#087cc1] p-8 lg:p-10 text-white relative overflow-hidden">
         <div class="relative z-10">
-          <!-- Logo -->
-          <div class="w-12 h-12 rounded-2xl bg-white text-[#102b50] flex items-center justify-center font-extrabold text-2xl shadow-lg mb-6">
-            R
+          <!-- Logos: REPO + ITI -->
+          <div class="flex items-center justify-between gap-3 mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-white text-[#102b50] flex items-center justify-center font-extrabold text-2xl shadow-lg flex-shrink-0">
+              R
+            </div>
+            <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white/95 shadow-sm">
+              <img
+                src="/logo-iti.png"
+                alt="Logo Institut Teknologi Indonesia"
+                class="w-7 h-7 object-contain flex-shrink-0"
+              />
+              <div class="leading-tight pr-1">
+                <p class="text-[10px] font-extrabold text-[#102b50] uppercase tracking-wide">ITI</p>
+                <p class="text-[9px] font-medium text-slate-500">Mahasiswa ITI</p>
+              </div>
+            </div>
           </div>
           <h2 class="text-2xl lg:text-3xl font-extrabold leading-tight mb-3">
             Belajar lebih terarah
@@ -44,11 +57,20 @@
       <div class="flex-1 p-6 sm:p-10 lg:p-12 flex flex-col justify-center">
         <!-- Mobile Logo Header -->
         <div class="md:hidden flex flex-col items-center text-center mb-6">
-          <div class="w-12 h-12 rounded-2xl bg-[#087cc1] flex items-center justify-center text-white font-extrabold text-xl shadow-md mb-2">
-            R
+          <div class="flex items-center justify-center gap-3 mb-2">
+            <div class="w-12 h-12 rounded-2xl bg-[#087cc1] flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+              R
+            </div>
+            <span class="w-px h-8 bg-slate-200"></span>
+            <img
+              src="/logo-iti.png"
+              alt="Logo Institut Teknologi Indonesia"
+              class="w-11 h-11 object-contain flex-shrink-0"
+            />
           </div>
           <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Buat akun REPO</h1>
           <p class="text-xs text-slate-500">Mulai perjalanan belajar kamu</p>
+          <p class="text-[11px] font-semibold text-[#087cc1] mt-1">Institut Teknologi Indonesia</p>
         </div>
 
         <!-- Desktop Header -->

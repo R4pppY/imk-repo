@@ -29,6 +29,21 @@
         <span>Memuat pembelajaran...</span>
       </div>
     </div>
+
+    <!-- Institutional Label -->
+    <div class="fixed bottom-8 left-0 right-0 flex items-center justify-center gap-2.5 px-4">
+      <div class="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+        <img
+          src="/logo-iti.png"
+          alt="Logo Institut Teknologi Indonesia"
+          class="w-7 h-7 object-contain flex-shrink-0"
+        />
+        <div class="text-left leading-tight">
+          <p class="text-[11px] font-bold text-white">Institut Teknologi Indonesia</p>
+          <p class="text-[10px] text-sky-200/80">Dikembangkan oleh Mahasiswa ITI</p>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 

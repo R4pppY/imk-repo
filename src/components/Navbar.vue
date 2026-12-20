@@ -20,6 +20,13 @@
             R
           </div>
           <span class="font-bold text-lg text-slate-900 tracking-tight">REPO</span>
+          <span class="w-px h-5 bg-slate-200 mx-0.5"></span>
+          <img
+            src="/logo-iti.png"
+            alt="Logo Institut Teknologi Indonesia"
+            title="Institut Teknologi Indonesia"
+            class="w-7 h-7 object-contain flex-shrink-0"
+          />
         </router-link>
 
         <!-- Desktop: Current Page Title / Breadcrumb -->
@@ -86,9 +93,16 @@
       @close="showHelpModal = false"
     >
       <div class="space-y-4 text-xs sm:text-sm text-slate-600">
-        <div class="p-3 bg-sky-50 rounded-xl border border-sky-100 text-sky-900">
-          <p class="font-semibold text-xs mb-1">Arsitektur & Organisasi Komputer</p>
-          <p class="text-[12px] leading-relaxed">Platform ini dirancang khusus untuk membantu mahasiswa memahami konsep komputer secara terarah melalui materi, simulasi, dan quiz evaluasi.</p>
+        <div class="p-3 bg-sky-50 rounded-xl border border-sky-100 text-sky-900 flex items-center gap-3">
+          <img
+            src="/logo-iti.png"
+            alt="Logo Institut Teknologi Indonesia"
+            class="w-10 h-10 object-contain flex-shrink-0"
+          />
+          <div>
+            <p class="font-semibold text-xs mb-0.5">Arsitektur & Organisasi Komputer</p>
+            <p class="text-[11px] leading-relaxed text-sky-800/90">Dikembangkan oleh mahasiswa <strong>Institut Teknologi Indonesia (ITI)</strong> sebagai media belajar interaktif.</p>
+          </div>
         </div>
         <ul class="space-y-2 list-disc list-inside">
           <li><strong>Materi:</strong> Terdapat 5 bab materi yang dapat dibuka bebas. Tandai selesai untuk mencatat progres belajar.</li>

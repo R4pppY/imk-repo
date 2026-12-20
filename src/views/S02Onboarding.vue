@@ -7,6 +7,13 @@
           R
         </div>
         <span class="font-bold text-lg text-slate-900">REPO</span>
+        <span class="w-px h-5 bg-slate-200 mx-0.5"></span>
+        <img
+          src="/logo-iti.png"
+          alt="Logo Institut Teknologi Indonesia"
+          title="Institut Teknologi Indonesia"
+          class="w-7 h-7 object-contain flex-shrink-0"
+        />
       </div>
       <button
         class="text-xs font-semibold text-slate-400 hover:text-slate-600 px-3 py-1.5 rounded-lg transition-colors"

@@ -43,7 +43,7 @@
       <div class="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-6">
         <div>
           <span class="inline-block px-2.5 py-0.5 rounded-md bg-sky-50 text-[#087cc1] font-mono font-bold text-xs uppercase mb-3">
-            Pertanyaan 0{{ currentQuestionIndex + 1 }}
+            Pertanyaan {{ String(currentQuestionIndex + 1).padStart(2, '0') }}
           </span>
           <p class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
             {{ currentQuestion.question }}
@@ -98,12 +98,12 @@
           <span class="text-slate-500 font-semibold">{{ answeredCount }} dari {{ totalQuestions }} dijawab</span>
         </div>
 
-        <div class="flex items-center gap-2 overflow-x-auto pb-1">
+        <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">
           <button
             v-for="(_, idx) in totalQuestions"
             :key="idx"
             type="button"
-            class="w-10 h-10 rounded-xl font-mono font-bold text-xs flex items-center justify-center transition-all min-h-[44px] min-w-[44px]"
+            class="w-full h-11 rounded-xl font-mono font-bold text-xs flex items-center justify-center transition-all min-h-[44px] min-w-[44px]"
             :class="[
               currentQuestionIndex === idx
                 ? 'ring-2 ring-offset-2 ring-[#087cc1] bg-[#087cc1] text-white shadow-sm'
@@ -171,7 +171,7 @@
           ⚠️ Masih ada {{ totalQuestions - answeredCount }} soal yang belum Anda jawab. Anda yakin ingin mengirim sekarang?
         </p>
         <p v-else class="text-xs text-slate-500">
-          Seluruh 5 soal telah Anda jawab. Nilai dan pembahasan akan langsung ditampilkan setelah Anda menekan tombol setujui.
+          Seluruh {{ totalQuestions }} soal telah Anda jawab. Nilai dan pembahasan akan langsung ditampilkan setelah Anda menekan tombol setujui.
         </p>
       </div>
       <template #footer>
@@ -211,8 +211,8 @@ const userAnswers = ref({})
 const showConfirmModal = ref(false)
 const submitting = ref(false)
 
-// Timer: 5 minutes = 300 seconds
-const timeLeft = ref(300)
+// Timer: 10 minutes = 600 seconds
+const timeLeft = ref(600)
 let timerInterval = null
 
 const formattedTime = computed(() => {

@@ -1,47 +1,66 @@
 # Bab 2: Arsitektur dan Cara Kerja CPU
 
 ## 1. Pengertian dan Peran CPU
-Central Processing Unit (CPU) sering disebut sebagai "otak" dari sistem komputer. Tugas fundamental CPU adalah mengeksekusi instruksi-instruksi berurutan yang tersimpan di dalam memori utama. Setiap program, mulai dari peramban web sederhana hingga simulasi grafis 3D yang kompleks, pada dasarnya diterjemahkan menjadi serangkaian instruksi biner tingkat rendah yang dipahami oleh prosesor.
+
+**Central Processing Unit (CPU)** sering dijuluki sebagai "otak" dari sistem komputer. Tugas fundamental CPU adalah mengambil dan mengeksekusi instruksi secara berurutan dari memori utama. Setiap aplikasi—mulai dari peramban web hingga simulasi grafis 3D—diterjemahkan menjadi rangkaian instruksi biner tingkat rendah agar dapat dijalankan oleh prosesor.
 
 ---
 
 ## 2. Komponen Internal Utama CPU
-Di dalam sebuah silikon mikroprosesor modern, terdapat empat komponen esensial:
+
+Di dalam sebuah *die* silikon mikroprosesor modern, terdapat empat komponen esensial yang bekerja bersama:
 
 ### A. Arithmetic Logic Unit (ALU)
-ALU bertanggung jawab atas seluruh operasi matematis dan logis. Operasi matematis meliputi penambahan, pengurangan, perkalian, dan pembagian. Operasi logis meliputi evaluasi gerbang logika seperti AND, OR, NOT, XOR, serta perbandingan relasional (apakah nilai A lebih besar dari nilai B).
+Bertanggung jawab menjalankan seluruh **operasi aritmatika** (penjumlahan, pengurangan, perkalian, pembagian) serta **operasi logika dan perbandingan** (`AND`, `OR`, `NOT`, `XOR`, serta pengecekan kondisi seperti lebih besar atau sama dengan).
 
 ### B. Control Unit (CU)
-Control Unit bertindak sebagai pengatur lalu lintas dan dirigen orkestra di dalam chip CPU. CU menginterpretasikan instruksi biner yang diambil dari memori, kemudian mengaktifkan jalur sinyal kontrol ke ALU, register, atau memori eksternal sesuai kebutuhan instruksi tersebut.
+Bertindak sebagai pengatur lalu lintas dan koordinator di dalam CPU. CU menerjemahkan instruksi biner yang diambil dari memori, lalu mengirimkan sinyal kendali ke ALU, register, dan bus sistem sesuai perintah instruksi tersebut.
 
 ### C. Register
-Register adalah lokasi penyimpanan memori berkecepatan paling tinggi di seluruh sistem komputer, namun memiliki kapasitas yang sangat kecil (hitungan byte hingga kilobyte). Register berada langsung di dalam die silikon CPU. Contoh register krusial:
-- **Program Counter (PC):** Menyimpan alamat memori instruksi berikutnya yang akan dieksekusi.
-- **Instruction Register (IR):** Menyimpan instruksi biner yang saat ini sedang didekode.
-- **Memory Address Register (MAR):** Menyimpan alamat memori yang akan dibaca atau ditulis.
-- **Memory Data Register (MDR) / MBR:** Menyimpan data yang baru dibaca dari atau hendak dikirim ke memori.
-- **Accumulator (AC):** Menyimpan hasil sementara dari operasi perhitungan ALU.
+Memori internal berkecepatan **paling tinggi** di seluruh sistem komputer, dengan kapasitas sangat kecil (hitungan byte hingga kilobyte). Beberapa register krusial:
+
+| Nama Register | Singkatan | Fungsi Utama |
+| :--- | :--- | :--- |
+| **Program Counter** | `PC` | Menyimpan alamat memori instruksi berikutnya yang akan dieksekusi |
+| **Instruction Register** | `IR` | Menyimpan instruksi biner yang saat ini sedang didekode |
+| **Memory Address Register** | `MAR` | Menyimpan alamat memori yang akan dibaca atau ditulis |
+| **Memory Data Register** | `MDR` / `MBR` | Menyimpan data yang baru dibaca dari atau hendak dikirim ke memori |
+| **Accumulator** | `AC` | Menyimpan hasil sementara dari operasi perhitungan ALU |
 
 ### D. Bus Internal CPU
-Jalur kawat internal yang menghubungkan register-register, ALU, dan CU untuk transfer data berkecepatan gigahertz.
+Jalur komunikasi internal berkecepatan gigahertz yang menghubungkan register, ALU, dan CU untuk memindahkan data serta sinyal kendali secara instan.
 
 ---
 
-## 3. Siklus Instruksi (Instruction Cycle)
-Setiap instruksi mesin diproses melalui tahapan berulang yang disebut siklus mesin atau siklus instruksi:
+## 3. Siklus Instruksi (*Instruction Cycle*)
 
-1. **Fetch (Pengambilan):**
-   Control Unit membaca alamat dari Program Counter (PC), mengirimkannya ke bus alamat, dan mengambil instruksi dari memori utama ke Instruction Register (IR). Nilai PC kemudian dinaikkan (*increment*) ke alamat instruksi berikutnya.
-2. **Decode (Penerjemahan):**
-   Control Unit memecah instruksi biner di dalam IR menjadi opcode (kode operasi) dan operan (data atau referensi alamat). CU menentukan operasi apa yang harus dilakukan dan register mana yang terlibat.
-3. **Execute (Eksekusi):**
-   Sinyal kontrol dikirimkan ke ALU atau register untuk menjalankan perintah, misalnya menjumlahkan isi register A dan register B.
-4. **Write-back / Store (Penyimpanan):**
-   Hasil perhitungan disimpan kembali ke register yang dituju atau dituliskan kembali ke RAM jika diinstruksikan.
+Setiap instruksi mesin dieksekusi melalui empat tahapan berulang yang disebut **siklus instruksi**:
+
+1. **Fetch (Pengambilan):** Control Unit membaca alamat dari `PC`, mengirimkannya lewat *Address Bus*, lalu mengambil instruksi dari memori utama ke `IR`. Nilai `PC` dinaikkan (*increment*) menuju alamat instruksi berikutnya.
+2. **Decode (Penerjemahan):** Control Unit memecah instruksi biner di dalam `IR` menjadi **opcode** (jenis operasi) dan **operan** (data atau referensi alamat register/memori).
+3. **Execute (Eksekusi):** Sinyal kontrol dikirimkan ke ALU atau unit terkait untuk menjalankan perintah, misalnya menjumlahkan isi register A dan register B.
+4. **Write-Back / Store (Penyimpanan):** Hasil eksekusi ditulis kembali ke register tujuan atau ke memori RAM apabila diinstruksikan.
+
+> **Contoh Alur Sederhana:** Saat CPU mengeksekusi perintah `ADD R1, R2` (jumlahkan nilai `R1` dan `R2`), `PC` menunjuk alamat instruksi → instruksi di-fetch ke `IR` → CU mengenali opcode `ADD` → ALU menjumlahkan kedua register → hasilnya disimpan kembali ke register tujuan.
 
 ---
 
-## 4. Perbedaan Arsitektur CISC vs RISC
-Dalam sejarah arsitektur komputer, terdapat dua filosofi set instruksi utama:
-- **CISC (Complex Instruction Set Computer):** Contohnya arsitektur x86 Intel/AMD. Memiliki ratusan instruksi kompleks, di mana satu instruksi dapat melakukan pembacaan memori, perhitungan, dan penyimpanan sekaligus.
-- **RISC (Reduced Instruction Set Computer):** Contohnya ARM dan RISC-V. Menggunakan instruksi berukuran tetap yang disederhanakan, menekankan eksekusi cepat dalam satu siklus clock, dan sangat hemat konsumsi daya (populer di smartphone dan laptop modern).
+## 4. Perbandingan Arsitektur CISC vs RISC
+
+Dua filosofi desain *Instruction Set Architecture* (ISA) paling berpengaruh di industri prosesor:
+
+| Aspek | CISC (*Complex Instruction Set*) | RISC (*Reduced Instruction Set*) |
+| :--- | :--- | :--- |
+| **Contoh Arsitektur** | x86 / x86-64 (Intel, AMD) | ARM, RISC-V, Apple Silicon |
+| **Kompleksitas Instruksi** | Ratusan instruksi kompleks | Instruksi sederhana & seragam |
+| **Ukuran Instruksi** | Bervariasi (*variable-length*) | Tetap (*fixed-length*) |
+| **Fokus Desain** | Satu instruksi mengerjakan banyak hal | Eksekusi cepat (≈ 1 siklus *clock*) |
+| **Konsumsi Daya** | Relatif lebih tinggi | Sangat efisien & hemat daya |
+
+---
+
+## Ringkasan Inti
+
+- Komponen utama CPU terdiri dari **ALU**, **Control Unit (CU)**, **Register**, dan **Bus Internal**.
+- Setiap perintah mesin melalui siklus **`Fetch → Decode → Execute → Store (Write-Back)`**.
+- **CISC** mengutamakan instruksi kaya dan kompleks, sedangkan **RISC** mengutamakan kesederhanaan, kecepatan *pipeline*, dan efisiensi daya.

@@ -583,9 +583,9 @@
                 <span class="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-sky-200 font-mono font-bold text-xs">
                   EVALUASI
                 </span>
-                <h3 class="text-lg font-extrabold">25 Soal Quiz &amp; Badge Prestasi</h3>
+                <h3 class="text-lg font-extrabold">50 Soal Quiz &amp; Badge Prestasi</h3>
                 <p class="text-xs sm:text-sm text-sky-100/90 leading-relaxed">
-                  Tersedia 5 soal pilihan ganda pada tiap bab dengan timer, pembahasan lengkap, skor langsung, poin, serta koleksi badge.
+                  Tersedia 10 soal pilihan ganda pada tiap bab dengan timer, pembahasan lengkap, skor langsung, poin, serta koleksi badge.
                 </p>
               </div>
               <div class="pt-5">
@@ -720,7 +720,7 @@ const navLinks = [
 const heroStats = [
   { value: '05', label: 'Bab Materi' },
   { value: '02', label: 'Simulasi Aktif' },
-  { value: '25', label: 'Soal Quiz' },
+  { value: '50', label: 'Soal Quiz' },
   { value: 'PWA', label: 'Siap Offline' }
 ]
 
@@ -762,7 +762,7 @@ const features = [
     icon: 'quiz',
     title: 'Quiz & Evaluasi per Bab',
     description: 'Timer hitung mundur, navigasi nomor soal, konfirmasi kirim, auto-submit saat waktu habis, serta pembahasan tiap soal.',
-    tags: ['25 Soal', 'Pembahasan', 'Poin & Badge']
+    tags: ['50 Soal', 'Pembahasan', 'Poin & Badge']
   },
   {
     icon: 'user',

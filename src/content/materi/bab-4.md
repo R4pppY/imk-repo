@@ -1,41 +1,71 @@
 # Bab 4: Operasi Aritmatika dan Logika
 
-## 1. Representasi Data Biner
-Di tingkat perangkat keras, komputer digital hanya mengenali dua status fisik: ada tegangan tinggi (logika 1) dan tegangan rendah / nol (logika 0). Satu digit biner disebut **bit** (*binary digit*). Kumpulan 8 bit membentuk 1 **byte**, yang mampu merepresentasikan 256 ($2^8$) kombinasi nilai yang unik.
+## 1. Representasi Data dan Sistem Bilangan
 
-Sistem bilangan yang sering digunakan dalam organisasi komputer:
-1. **Biner (Basis 2):** Simbol 0 dan 1.
-2. **Desimal (Basis 10):** Simbol 0 sampai 9.
-3. **Heksadesimal (Basis 16):** Simbol 0-9 dan A-F (di mana A=10, B=11, C=12, D=13, E=14, F=15). Heksadesimal sangat disukai karena setiap digit heksadesimal tepat mewakili 4 digit biner (nibble).
-   *Contoh:* Biner `1111 0000` = Hex `F0` = Desimal `240`.
+Di tingkat perangkat keras, komputer digital hanya mengenali dua kondisi tegangan listrik: tinggi (logika `1`) dan rendah (logika `0`). Satu digit biner disebut **bit** (*binary digit*). Kumpulan **8 bit** membentuk **1 byte**, yang mampu merepresentasikan **256** (`2⁸`) kombinasi nilai unik (rentang `0` hingga `255` untuk bilangan tak bertanda).
+
+Tiga sistem bilangan utama dalam organisasi komputer:
+
+| Sistem Bilangan | Basis | Simbol Digit | Contoh Nilai 240 |
+| :--- | :--- | :--- | :--- |
+| **Biner** | Basis 2 | `0`, `1` | `1111 0000` |
+| **Desimal** | Basis 10 | `0` – `9` | `240` |
+| **Heksadesimal** | Basis 16 | `0`–`9`, `A`–`F` (`A=10` … `F=15`) | `F0` |
+
+> **Tips Konversi Cepat:** Setiap **1 digit heksadesimal** tepat mewakili **4 bit biner (1 nibble)**. Karena itu, biner `1111 0000` langsung dapat ditulis sebagai hex **`F0`** (`1111 = F`, `0000 = 0`). Kamu juga dapat mempraktikkannya langsung di menu **Simulasi Konversi Biner**!
 
 ---
 
-## 2. Representasi Bilangan Bulat Bertanda (Signed Numbers)
-Untuk merepresentasikan angka negatif dalam format biner, komputer menggunakan standar **Two's Complement (Komplemen Dua)**:
-- Bit paling kiri (Most Significant Bit / MSB) berfungsi sebagai bit tanda: `0` untuk positif, `1` untuk negatif.
-- Cara mencari representasi negatif dari suatu bilangan biner:
-  1. Balik seluruh bit (inversi: 0 menjadi 1, 1 menjadi 0) -> disebut *One's Complement*.
-  2. Tambahkan angka 1 pada hasil inversi tersebut.
-  *Contoh:* Dalam 8 bit, angka +5 adalah `00000101`. Inversinya adalah `11111010`. Ditambah 1 menjadi `11111011` (-5 dalam Two's Complement).
+## 2. Bilangan Bulat Bertanda (*Two's Complement*)
 
-Kelebihan utama Two's Complement adalah operasi pengurangan dapat dilakukan menggunakan sirkuit penambah (adder) yang sama persis: $A - B = A + (-B)$.
+Untuk merepresentasikan bilangan positif dan negatif dalam biner, komputer modern menggunakan standar **Two's Complement (Komplemen Dua)**:
+
+- Bit paling kiri (**MSB** / *Most Significant Bit*) menandakan tanda: `0` untuk positif, `1` untuk negatif.
+- Rentang bilangan 8-bit bertanda adalah **`-128` hingga `+127`**.
+
+### Langkah Mencari Nilai Negatif (`-N`)
+1. Balik seluruh bit (`0 → 1`, `1 → 0`) untuk mendapatkan ***One's Complement***.
+2. Tambahkan angka **`1`** pada hasil inversi tersebut.
+
+> **Contoh (`+5` menjadi `-5` dalam 8-bit):**
+> - `+5` = `0000 0101`
+> - *One's Complement* (dibalik) = `1111 1010`
+> - Tambah `1` → **`1111 1011`** (`-5`)
+>
+> Keunggulan utamanya: operasi pengurangan cukup dijalankan dengan sirkuit penambah yang sama: **`A − B = A + (−B)`**.
 
 ---
 
 ## 3. Gerbang Logika Dasar dan Turunan
-Sirkuit digital di dalam ALU dibangun dari kombinasi gerbang-gerbang logika dasar:
 
-1. **AND:** Menghasilkan output 1 hanya jika **semua** input bernilai 1.
-2. **OR:** Menghasilkan output 1 jika **salah satu atau kedua** input bernilai 1.
-3. **NOT (Inverter):** Membalik nilai input tunggal (0 menjadi 1, 1 menjadi 0).
-4. **NAND:** Kebalikan dari AND (NOT-AND). Merupakan gerbang *universal* yang dapat merekonstruksi semua gerbang lain.
-5. **NOR:** Kebalikan dari OR (NOT-OR). Juga merupakan gerbang universal.
-6. **XOR (Exclusive OR):** Menghasilkan output 1 jika nilai input **berbeda** (misalnya 0 dan 1, atau 1 dan 0). Gerbang ini merupakan fondasi sirkuit penjumlahan biner (Half Adder dan Full Adder).
+Sirkuit digital di dalam ALU dibangun dari kombinasi gerbang logika berikut:
+
+| Gerbang | Simbol / Logika | Output `Q = 1` Ketika… | Keterangan |
+| :--- | :--- | :--- | :--- |
+| **AND** | `Q = A · B` | **Semua** input bernilai `1` | Perkalian logika |
+| **OR** | `Q = A + B` | **Salah satu atau semua** input `1` | Penjumlahan logika |
+| **NOT** | `Q = ¬A` | Input bernilai `0` | Membalik nilai (*inverter*) |
+| **NAND** | `Q = ¬(A · B)` | Tidak semua input bernilai `1` | **Gerbang universal** |
+| **NOR** | `Q = ¬(A + B)` | **Semua** input bernilai `0` | **Gerbang universal** |
+| **XOR** | `Q = A ⊕ B` | Kedua input **berbeda** (`0,1` atau `1,0`) | Inti sirkuit *adder* |
+
+> **Coba Sendiri:** Buka menu **Simulasi Gerbang Logika** untuk menekan tombol switch input `A` dan `B` serta melihat baris aktif pada tabel kebenaran secara real-time.
 
 ---
 
-## 4. Sirkuit Penjumlah (Adder)
-- **Half Adder:** Menjumlahkan dua bit input tunggal ($A$ dan $B$), menghasilkan bit Sum ($S = A \oplus B$) dan bit Carry ($C = A \cdot B$). Half adder belum bisa menerima bit bawaan dari operasi sebelumnya.
-- **Full Adder:** Menjumlahkan tiga bit (input $A$, input $B$, dan $C_{in}$ dari posisi kolom bit sebelumnya), menghasilkan Sum dan $C_{out}$.
-- Dengan merangkai 8 atau 32 atau 64 Full Adder secara beruntun (*Ripple Carry Adder* atau *Carry Lookahead Adder*), ALU dapat menjumlahkan bilangan multi-bit dalam satu siklus waktu clock.
+## 4. Sirkuit Penjumlah (*Adder*)
+
+Operasi penjumlahan biner di dalam ALU disusun dari blok dasar berikut:
+
+- **Half Adder:** Menjumlahkan dua bit input (`A` dan `B`). Menghasilkan bit **`Sum = A ⊕ B`** dan bit sisa bawaan **`Carry = A · B`**. Belum dapat menerima bit bawaan dari kolom sebelumnya.
+- **Full Adder:** Menjumlahkan tiga bit sekaligus (**`A`**, **`B`**, dan **`C_in`** dari kolom bit sebelumnya), menghasilkan **`Sum`** dan **`C_out`**.
+- **Multi-Bit Adder:** Dengan merangkai 8, 32, atau 64 *Full Adder* secara beruntun (*Ripple Carry Adder* atau *Carry Lookahead Adder*), ALU mampu menjumlahkan bilangan multi-bit dalam satu siklus *clock*.
+
+---
+
+## Ringkasan Inti
+
+- **1 byte = 8 bit** dengan `256` kombinasi nilai (`0`–`255` *unsigned* atau `-128`–`+127` *signed*).
+- **Two's Complement** menyatukan operasi penjumlahan dan pengurangan pada satu rangkaian *adder*.
+- **NAND** dan **NOR** disebut **gerbang universal** karena dapat membentuk seluruh gerbang logika lain.
+- **Full Adder** memperluas *Half Adder* dengan input `C_in` agar bisa dirangkai menjadi penjumlah multi-bit.

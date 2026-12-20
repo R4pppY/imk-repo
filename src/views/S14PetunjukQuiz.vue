@@ -57,7 +57,7 @@
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">Skor Maksimal</span>
             <span class="text-2xl font-extrabold text-emerald-600 font-mono">100</span>
-            <span class="text-[11px] text-slate-500 block mt-0.5">20 Poin / Soal</span>
+            <span class="text-[11px] text-slate-500 block mt-0.5">{{ Math.round(100 / quiz.questions.length) }} Poin / Soal</span>
           </div>
         </div>
 

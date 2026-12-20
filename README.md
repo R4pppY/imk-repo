@@ -6,7 +6,7 @@ Media pembelajaran interaktif berbasis web untuk mata kuliah **Arsitektur dan Or
 
 > [!IMPORTANT]
 > **Pemberitahuan Tim Pengembang:**  
-> Seluruh konten materi 5 bab (`src/content/materi/`) dan 25 soal evaluasi quiz (`src/content/quiz/quizzes.js`) bersifat statis dan telah disusun ringkas sesuai kurikulum. **Tim wajib memverifikasi kebenaran isi materi dan kunci jawaban soal sebelum pelaksanaan presentasi/demo.**
+> Seluruh konten materi 5 bab (`src/content/materi/`) dan 50 soal evaluasi quiz (`src/content/quiz/quizzes.js`) bersifat statis dan telah disusun ringkas sesuai kurikulum. **Tim wajib memverifikasi kebenaran isi materi dan kunci jawaban soal sebelum pelaksanaan presentasi/demo.**
 
 ---
 
@@ -84,7 +84,7 @@ Akses di browser: `http://localhost:4173`
 ## 📐 Keputusan Desain & Asumsi Default
 
 1. **Wajib Login**: Pengguna wajib memiliki akun dan login (tanpa guest mode) untuk memastikan progres bab, riwayat pengerjaan quiz, dan perolehan badge tersimpan di database pengguna.
-2. **Quiz Tersusun per Bab**: Masing-masing dari 5 bab materi memiliki quiz evaluasi tersendiri (5 soal per bab, total 25 butir soal).
+2. **Quiz Tersusun per Bab**: Masing-masing dari 5 bab materi memiliki quiz evaluasi tersendiri (10 soal per bab, total 50 butir soal).
 3. **Pembukaan Bab Bebas**: Seluruh 5 bab materi bebas dibuka kapan saja tanpa harus berurutan, memberikan kebebasan eksplorasi bagi mahasiswa.
 4. **Aturan Pembukaan Quiz**: Quiz suatu bab berstatus **Terkunci** dan baru **Terbuka** setelah pengguna menekan tombol **"Tandai Selesai"** pada bab terkait (selaras dengan HTA 1.1.5.3).
 5. **Fitur Stretch**: Login Google, reset password via email/OTP tidak diimplementasikan pada fase ini dan disiapkan modal informatif yang ramah.
@@ -103,7 +103,7 @@ project-imk-repo/
 │   │   ├── chapters.js        # Metadata 5 bab materi
 │   │   ├── materi/            # File teks materi Markdown (bab-1.md s/d bab-5.md)
 │   │   └── quiz/
-│   │       └── quizzes.js     # Bank 25 butir soal pilihan ganda & pembahasan
+│   │       └── quizzes.js     # Bank 50 butir soal pilihan ganda & pembahasan
 │   ├── lib/
 │   │   └── supabase.js        # Inisialisasi klien Supabase
 │   ├── router/
@@ -191,7 +191,7 @@ project-imk-repo/
 - [x] **4. Membaca Materi**: Buka Bab 1, baca teks Markdown lengkap dengan subjudul, tekan *"Tandai Selesai Baca"* (progres bertambah), klik *"Lanjut ke Materi Berikutnya"*.
 - [x] **5. Simulasi Konversi Biner**: Buka `/simulasi/biner`, toggle 8 bit sakelar secara interaktif, amati pembaruan nilai desimal, heksadesimal, dan rincian langkah perhitungan. Tekan Reset.
 - [x] **6. Simulasi Gerbang Logika**: Buka `/simulasi/gerbang-logika`, pilih gerbang (AND, OR, NOT, NAND, NOR, XOR), nyalakan switch input A dan B, amati sorotan baris aktif pada Tabel Kebenaran.
-- [x] **7. Evaluasi Quiz**: Buka Bab materi yang sudah selesai, masuk ke Quiz bab tersebut, baca petunjuk (waktu 5 menit, 5 soal), jawab soal, navigasi antar nomor, kirim dengan dialog konfirmasi.
+- [x] **7. Evaluasi Quiz**: Buka Bab materi yang sudah selesai, masuk ke Quiz bab tersebut, baca petunjuk (waktu 10 menit, 10 soal), jawab soal, navigasi antar nomor, kirim dengan dialog konfirmasi.
 - [x] **8. Tinjauan Hasil Quiz**: Amati skor (0-100), feedback benar/salah berwarna hijau/merah, pembahasan jawaban, dan badge yang diperoleh.
 - [x] **9. Profil & Pencapaian**: Lihat rincian total quiz yang diselesaikan, akumulasi poin, koleksi badge, serta data akun pengguna.
 - [x] **10. Status Khusus & PWA**: Buka `/status/offline` untuk melihat implementasi status khusus. Uji PWA pada mode build produksi (`npm run preview`) dan periksa ketersediaan materi saat offline.

@@ -1,37 +1,66 @@
 # Bab 3: Sistem Memori Komputer
 
 ## 1. Konsep Hierarki Memori
-Dalam merancang sistem komputer, arsitek menghadapi dilema klasik tripartit: **kecepatan, kapasitas, dan biaya**. Memori yang sangat cepat (seperti register dan SRAM) berharga mahal dan memakan area chip yang besar, sedangkan memori berkapasitas besar (seperti hard drive dan SSD) memiliki latensi akses yang relatif lambat.
 
-Untuk mengatasi kesenjangan ini, komputer dirancang menggunakan struktur **Hierarki Memori**:
-1. **Level 0 - Register:** Di dalam inti prosesor (< 1 nanodetik, hitungan byte).
-2. **Level 1 - Cache L1, L2, L3:** Memori SRAM on-chip (1 - 10 nanodetik, hitungan megabyte).
-3. **Level 2 - Memori Utama (RAM):** DRAM off-chip (50 - 100 nanodetik, 8 - 64 gigabyte).
-4. **Level 3 - Penyimpanan Sekunder:** NVMe SSD, SATA SSD, HDD (mikrodetik hingga milidetik, terabyte).
-5. **Level 4 - Penyimpanan Tersier / Cloud:** Pita magnetik, NAS, cold storage.
+Perancang komputer selalu menghadapi kompromi tiga faktor: **kecepatan, kapasitas, dan biaya**. Memori tercepat (register & SRAM) berharga mahal per bit, sedangkan memori berkapasitas besar (SSD & HDD) jauh lebih lambat.
 
-Semakin ke atas hierarki, kecepatan akses meningkat drastis, biaya per gigabyte semakin mahal, dan kapasitasnya semakin terbatas.
+Untuk menyeimbangkan ketiganya, memori disusun dalam **Hierarki Memori** berikut:
+
+| Level | Jenis Memori | Estimasi Latensi | Kapasitas Umum | Sifat Data |
+| :--- | :--- | :--- | :--- | :--- |
+| **Level 0** | Register (di inti CPU) | `< 1 ns` | Hitungan byte | Volatil |
+| **Level 1** | Cache `L1`, `L2`, `L3` (SRAM) | `1–10 ns` | Beberapa MB | Volatil |
+| **Level 2** | Memori Utama / RAM (DRAM) | `50–100 ns` | `8–64 GB` | Volatil |
+| **Level 3** | Penyimpanan Sekunder (SSD/HDD) | `µs – ms` | `256 GB – TB` | Non-volatil |
+| **Level 4** | Penyimpanan Tersier / *Cloud* | Detik–menit | Tak terbatas | Non-volatil |
+
+> **Prinsip Utama:** Semakin ke **atas** hierarki, kecepatan akses semakin tinggi dan biaya per gigabyte semakin mahal, tetapi kapasitasnya semakin kecil.
 
 ---
 
 ## 2. Memori Utama: RAM dan ROM
-- **RAM (Random Access Memory):**
-  Memori baca-tulis bersifat **volatil** (seluruh data akan hilang saat daya listrik terputus). Disebut *random access* karena waktu yang dibutuhkan untuk mengakses alamat sel memori manapun relatif sama, terlepas dari lokasi fisiknya.
-  - **SRAM (Static RAM):** Menggunakan flip-flop 6-transistor per bit, sangat cepat, tidak memerlukan penyegaran listrik berkala, digunakan untuk cache CPU.
-  - **DRAM (Dynamic RAM):** Menggunakan kombinasi 1 transistor dan 1 kapasitor per bit, berdensitas tinggi dan murah, namun muatan kapasitor bocor sehingga memerlukan siklus *refresh* berkala ribuan kali per detik. Digunakan untuk kepingan RAM utama.
-- **ROM (Read-Only Memory):**
-  Memori non-volatil yang isinya tidak hilang ketika listrik mati. Digunakan untuk menyimpan firmware tingkat rendah seperti BIOS/UEFI dan kode bootstrap sistem.
+
+### A. RAM (*Random Access Memory*)
+Memori baca-tulis yang bersifat **volatil** (isi hilang saat listrik padam). Disebut *random access* karena waktu akses ke setiap alamat sel memori relatif sama. RAM dibagi menjadi dua jenis utama:
+
+| Karakteristik | SRAM (*Static RAM*) | DRAM (*Dynamic RAM*) |
+| :--- | :--- | :--- |
+| **Struktur Sel** | *Flip-flop* 6 transistor per bit | 1 transistor + 1 kapasitor per bit |
+| **Kebutuhan Refresh** | Tidak perlu *refresh* berkala | Perlu *refresh* ribuan kali/detik |
+| **Kecepatan & Biaya** | Sangat cepat, harga mahal | Lebih lambat, densitas tinggi & murah |
+| **Penerapan Umum** | Cache CPU (`L1`/`L2`/`L3`) | Kepingan RAM utama komputer |
+
+### B. ROM (*Read-Only Memory*)
+Memori **non-volatil** yang isinya tetap tersimpan meskipun daya dimatikan. Digunakan untuk menyimpan *firmware* dasar seperti **BIOS/UEFI** serta kode *bootstrap* awal saat komputer menyala.
 
 ---
 
-## 3. Mekanisme Cache Memory dan Prinsip Lokalitas
-Cache memori bekerja sebagai jembatan penahan antara CPU yang super cepat dan RAM yang lebih lambat. Keberhasilan cache bergantung pada fenomena empiris yang disebut **Prinsip Lokalitas (Principle of Locality)**:
-- **Lokalitas Temporal (Temporal Locality):** Jika suatu data atau instruksi baru saja diakses oleh program, kemungkinan besar data tersebut akan diakses kembali dalam waktu dekat (contohnya variabel dalam perulangan / loop).
-- **Lokalitas Spasial (Spatial Locality):** Jika suatu alamat memori diakses, kemungkinan besar alamat-alamat memori di sekitarnya juga akan segera diakses (contohnya elemen-elemen array atau baris kode berurutan).
+## 3. Cache Memory dan Prinsip Lokalitas
 
-Ketika CPU mencari data dan menemukannya di dalam cache, kondisi ini disebut **Cache Hit**. Sebaliknya jika data tidak ditemukan dan CPU terpaksa membaca dari RAM, terjadi **Cache Miss**, yang menyebabkan prosesor harus menunggu (stall).
+**Cache memory** menjadi jembatan penyangga antara CPU yang sangat cepat dan RAM yang relatif lambat. Efektivitas cache didukung oleh **Prinsip Lokalitas** (*Principle of Locality*):
+
+- **Lokalitas Temporal:** Data atau instruksi yang baru saja diakses cenderung akan segera diakses kembali dalam waktu dekat. *Contoh: variabel penghitung di dalam perulangan (`loop`).*
+- **Lokalitas Spasial:** Jika suatu alamat memori diakses, alamat-alamat di sekitarnya cenderung segera ikut diakses. *Contoh: pembacaan elemen `array` secara berurutan.*
+
+Ketika data yang dicari CPU langsung ditemukan di cache, terjadi **Cache Hit**. Sebaliknya, jika data tidak ada di cache dan harus diambil dari RAM, terjadi **Cache Miss** yang memaksa CPU menunggu (*stall*).
 
 ---
 
 ## 4. Konsep Memori Virtual
-Memori virtual adalah teknik manajemen memori sistem operasi yang mengombinasikan RAM fisik dengan ruang penyimpanan disk (swap/pagefile). Memori virtual memberikan ilusi kepada setiap aplikasi seolah-olah memiliki ruang alamat memori kontigu yang luas dan terisolasi dari proses lain. Data dibagi menjadi blok-blok berukuran tetap yang disebut **Pages**, yang dipetakan ke **Page Frames** pada RAM fisik menggunakan tabel halaman (Page Table) dan dipercepat oleh perangkat keras MMU (Memory Management Unit).
+
+**Memori virtual** adalah mekanisme manajemen memori sistem operasi yang menggabungkan RAM fisik dengan ruang penyimpanan sekunder (*swap* / *pagefile*). Dengan memori virtual, setiap aplikasi merasa memiliki ruang alamat memori yang luas dan terisolasi dari proses lain.
+
+- Data dibagi menjadi blok berukuran tetap bernama **Page**.
+- *Page* dipetakan ke **Page Frame** pada RAM fisik melalui **Page Table**.
+- Proses penerjemahan alamat virtual ke fisik dipercepat oleh perangkat keras **MMU** (*Memory Management Unit*) serta buffer cepat **TLB** (*Translation Lookaside Buffer*).
+
+> **Analogi Sederhana:** Bayangkan **meja belajar** sebagai RAM (cepat tapi terbatas) dan **rak buku** sebagai SSD/HDD (luas tapi lebih lambat). Buku yang sedang dibaca ditaruh di meja, sedangkan buku lain tetap disimpan rapi di rak.
+
+---
+
+## Ringkasan Inti
+
+- **Hierarki Memori** memadukan kecepatan tinggi di dekat CPU dan kapasitas besar di penyimpanan sekunder.
+- **SRAM** dipakai untuk cache karena cepat tanpa *refresh*; **DRAM** dipakai untuk RAM utama karena murah dan padat.
+- **Cache Hit** mempercepat eksekusi berkat **lokalitas temporal** dan **lokalitas spasial**.
+- **Memori virtual** memetakan *Page* ke *Page Frame* menggunakan *Page Table* dan **MMU**.

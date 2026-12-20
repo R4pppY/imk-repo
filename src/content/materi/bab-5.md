@@ -1,38 +1,66 @@
 # Bab 5: Pipeline dan Pemrosesan Paralel
 
 ## 1. Konsep Pipelining pada Prosesor
-Dalam arsitektur prosesor non-pipelined kuno, instruksi kedua baru boleh diambil dari memori setelah instruksi pertama menyelesaikan seluruh tahapannya (Fetch, Decode, Execute, Write-back). Pendekatan ini membuat banyak unit perangkat keras menganggur selama sebagian besar siklus.
 
-**Pipelining** adalah teknik implementasi di mana beberapa instruksi dieksekusi secara tumpang tindih (*overlap*). Analogi yang paling akurat adalah lini perakitan pabrik mobil atau proses mencuci pakaian di binatu:
-- Sambil mesin pengering mengeringkan cucian batch 1, mesin cuci dapat mulai mencuci batch 2, dan petugas dapat menyetrika batch 0.
-- Meskipun waktu untuk menyelesaikan satu instruksi secara keseluruhan (latensi) tetap sama, throughput sistem (jumlah instruksi yang selesai per satuan waktu) meningkat drastis mendekati satu instruksi per siklus clock.
+Pada prosesor *non-pipelined* klasik, instruksi kedua baru boleh diambil setelah instruksi pertama selesai melewati seluruh tahapan (*Fetch → Decode → Execute → Write-Back*). Akibatnya, banyak unit perangkat keras di dalam CPU menganggur pada tiap siklus *clock*.
+
+**Pipelining** mengatasi hal ini dengan mengeksekusi beberapa instruksi secara **tumpang tindih (*overlap*)**.
+
+> **Analogi Lini Perakitan / Binatu:** Sambil mesin pengering memproses cucian batch 1, mesin cuci dapat langsung mencuci batch 2, dan petugas menyetrika batch 0. Waktu proses satu cucian (**latensi**) tetap sama, tetapi jumlah cucian selesai per jam (**throughput**) meningkat drastis.
 
 ---
 
 ## 2. Tahapan Pipeline Klasik RISC (5 Tahap)
-Banyak mikroprosesor modern menerapkan atau mengembangkan variasi pipeline 5 tahap:
-1. **IF (Instruction Fetch):** Mengambil instruksi dari memori instruksi / cache L1.
-2. **ID (Instruction Decode & Register Fetch):** Menerjemahkan opcode dan membaca data dari register sumber.
-3. **EX (Execute / Address Calculation):** ALU melakukan perhitungan operasi aritmatika atau menghitung alamat memori efektif.
-4. **MEM (Memory Access):** Mengakses data dari memori RAM/Cache (khusus instruksi load atau store).
-5. **WB (Write Back):** Menuliskan hasil akhir kembali ke dalam file register tujuan.
+
+Prosesor RISC modern umumnya menggunakan atau mengembangkan lima tahapan pipeline berikut:
+
+| Tahap | Kepanjangan | Aktivitas Utama |
+| :--- | :--- | :--- |
+| **`IF`** | *Instruction Fetch* | Mengambil instruksi dari memori instruksi / cache `L1` |
+| **`ID`** | *Instruction Decode* | Menerjemahkan *opcode* dan membaca register sumber |
+| **`EX`** | *Execute* | ALU menjalankan operasi aritmatika atau menghitung alamat efektif |
+| **`MEM`** | *Memory Access* | Membaca/menulis data di RAM atau cache (instruksi *load*/*store*) |
+| **`WB`** | *Write Back* | Menulis hasil akhir kembali ke register tujuan |
+
+```text
+Siklus Clock:   1    2    3    4    5    6    7
+Instruksi 1:  [IF] [ID] [EX] [MEM][WB]
+Instruksi 2:       [IF] [ID] [EX] [MEM][WB]
+Instruksi 3:            [IF] [ID] [EX] [MEM][WB]
+```
+
+Dengan pipeline ideal, setelah tahap pengisian awal, **satu instruksi selesai setiap siklus *clock***.
 
 ---
 
-## 3. Bahaya Pipeline (Pipeline Hazards)
-Pipelining tidak selalu berjalan mulus. Kondisi di mana instruksi berikutnya tidak dapat dieksekusi pada siklus clock yang dijadwalkan disebut **Pipeline Hazard**:
+## 3. Bahaya Pipeline (*Pipeline Hazards*)
 
-1. **Structural Hazard:** Konflik perangkat keras ketika dua instruksi membutuhkan komponen fisik yang sama pada siklus yang sama (misalnya jika memori data dan memori instruksi berbagi bus tunggal).
-2. **Data Hazard:** Terjadi ketika instruksi membutuhkan hasil data dari instruksi sebelumnya yang masih berada di dalam saluran pipeline dan belum selesai ditulis (Read-After-Write / RAW). Solusi: teknik *Forwarding/Bypassing* atau menyisipkan jeda *stall / bubble*.
-3. **Control Hazard (Branch Hazard):** Terjadi akibat instruksi percabangan bersyarat (*if-else* atau *loop*), di mana prosesor belum mengetahui alamat instruksi mana yang harus diambil selanjutnya sampai kondisi percabangan dihitung di tahap EX. Solusi: *Branch Prediction* dan *Speculative Execution*.
+Dalam praktik nyata, instruksi berikutnya tidak selalu dapat berjalan mulus pada siklus yang dijadwalkan. Hambatan ini disebut **Pipeline Hazard**:
+
+| Jenis Hazard | Penyebab Utama | Solusi Umum |
+| :--- | :--- | :--- |
+| **Structural Hazard** | Dua instruksi berebut unit perangkat keras yang sama pada siklus yang sama | Memisahkan cache instruksi & cache data (*Harvard cache*), duplikasi unit |
+| **Data Hazard** | Instruksi membutuhkan hasil dari instruksi sebelumnya yang belum selesai ditulis (*RAW*) | *Forwarding / Bypassing* atau menyisipkan jeda (*stall / bubble*) |
+| **Control Hazard** | Instruksi percabangan (`if-else`, `loop`) membuat alamat instruksi berikutnya belum pasti | *Branch Prediction* dan *Speculative Execution* |
 
 ---
 
 ## 4. Pemrosesan Paralel dan Taksonomi Flynn
-Untuk terus meningkatkan performa melampaui batas frekuensi clock (dilema konsumsi daya dan panas), industri komputer beralih ke komputasi paralel.
 
-Michael J. Flynn mengklasifikasikan arsitektur komputer menjadi empat kategori:
-1. **SISD (Single Instruction, Single Data):** Komputer sekuensial uniprocessor konvensional.
-2. **SIMD (Single Instruction, Multiple Data):** Satu instruksi seragam dieksekusi secara serentak pada banyak data berbeda. Sangat dominan pada GPU (pemrosesan grafis) dan instruksi vektor CPU (Intel AVX / ARM Neon).
-3. **MISD (Multiple Instruction, Single Data):** Banyak instruksi memproses satu aliran data tunggal (jarang digunakan, biasanya untuk sistem redundansi penerbangan luar angkasa).
-4. **MIMD (Multiple Instruction, Multiple Data):** Beberapa prosesor independen secara simultan mengeksekusi instruksi berbeda pada data yang berbeda. Ini adalah fondasi prosesor Multi-Core modern dan cluster superkomputer saat ini.
+Karena peningkatan frekuensi *clock* terbatasi oleh panas dan konsumsi daya (*Power Wall*), industri beralih ke **pemrosesan paralel**. Michael J. Flynn mengklasifikasikan arsitektur komputer menjadi **4 kategori utama**:
+
+| Kategori | Kepanjangan | Cara Kerja | Contoh Nyata |
+| :--- | :--- | :--- | :--- |
+| **SISD** | *Single Instruction, Single Data* | Satu instruksi memproses satu data (sekuensial) | CPU *single-core* klasik |
+| **SIMD** | *Single Instruction, Multiple Data* | Satu instruksi seragam diterapkan ke banyak data sekaligus | **GPU**, instruksi vektor AVX / NEON |
+| **MISD** | *Multiple Instruction, Single Data* | Banyak instruksi berbeda mengolah satu aliran data | Sistem redundansi aviasi/luar angkasa |
+| **MIMD** | *Multiple Instruction, Multiple Data* | Banyak prosesor menjalankan instruksi & data berbeda bersamaan | Prosesor **Multi-Core** modern & klaster *supercomputer* |
+
+---
+
+## Ringkasan Inti
+
+- **Pipelining** meningkatkan ***throughput*** (jumlah instruksi selesai per satuan waktu), bukan memperpendek latensi satu instruksi tunggal.
+- 5 tahap pipeline RISC klasik: **`IF → ID → EX → MEM → WB`**.
+- Tiga *hazard* utama adalah **Structural**, **Data**, dan **Control Hazard**.
+- **Taksonomi Flynn** mengelompokkan arsitektur menjadi **SISD**, **SIMD**, **MISD**, dan **MIMD**.

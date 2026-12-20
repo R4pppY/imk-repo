@@ -1,4 +1,4 @@
-// 25 Soal Pilihan Ganda (5 Soal per Bab)
+// 50 Soal Pilihan Ganda (10 Soal per Bab)
 // Media Pembelajaran REPO - Arsitektur dan Organisasi Komputer
 // PENTING: Tim wajib memverifikasi kebenaran isi materi dan soal sebelum presentasi.
 
@@ -6,8 +6,8 @@ export const quizzes = [
   {
     chapterId: 1,
     title: "Quiz Bab 1: Sejarah dan Komponen Komputer",
-    description: "Uji pemahaman dasar mengenai sejarah perkembangan komputer dan komponen utama arsitektur Von Neumann.",
-    timeLimitMinutes: 5,
+    description: "Uji pemahaman dasar mengenai sejarah perkembangan komputer, arsitektur Von Neumann, dan komponen utama sistem komputer.",
+    timeLimitMinutes: 10,
     questions: [
       {
         id: 1,
@@ -19,19 +19,19 @@ export const quizzes = [
           "Mikroprosesor VLSI"
         ],
         correctAnswer: 1,
-        explanation: "Komputer generasi pertama (1940-1956) mengandalkan tabung vakum sebagai sirkuit komputasi utama dan tabung sinar katoda untuk memori."
+        explanation: "Komputer generasi pertama (1940–1956) mengandalkan tabung vakum sebagai sirkuit komputasi utama sehingga berukuran besar dan menghasilkan panas tinggi."
       },
       {
         id: 2,
         question: "Karakteristik utama dari konsep Arsitektur Von Neumann adalah...",
         options: [
-          "Instruksi dan data disimpan di memori fisik yang sama (Stored-program)",
+          "Instruksi dan data disimpan di memori utama yang sama (stored-program)",
           "Instruksi dan data memiliki bus dan memori yang terpisah secara permanen",
           "Tidak memerlukan unit kontrol untuk mengeksekusi operasi",
           "Komputer hanya bisa menjalankan satu program permanen tanpa bisa diganti"
         ],
         correctAnswer: 0,
-        explanation: "Konsep stored-program pada arsitektur Von Neumann memungkinkan program (instruksi) dan data komputasi disimpan bersama di dalam satu memori utama."
+        explanation: "Konsep stored-program pada arsitektur Von Neumann memungkinkan instruksi program dan data komputasi disimpan bersama di dalam satu memori utama."
       },
       {
         id: 3,
@@ -47,7 +47,7 @@ export const quizzes = [
       },
       {
         id: 4,
-        question: "Penemuan komponen apakah yang menandai dimulainya komputer generasi kedua dan membuat komputer jauh lebih kecil serta hemat daya?",
+        question: "Penemuan komponen apakah yang menandai dimulainya komputer generasi kedua dan membuat komputer lebih kecil serta hemat daya?",
         options: [
           "Pita Magnetik",
           "Transistor",
@@ -55,11 +55,11 @@ export const quizzes = [
           "Keping Silikon Mikroprosesor"
         ],
         correctAnswer: 1,
-        explanation: "Transistor ditemukan di Bell Labs pada akhir 1940-an dan mulai menggantikan tabung vakum pada generasi kedua komputer (1956-1963)."
+        explanation: "Transistor menggantikan tabung vakum pada komputer generasi kedua (1956–1963), membuat komputer jauh lebih ringkas, cepat, dan hemat energi."
       },
       {
         id: 5,
-        question: "Sistem bus pada arsitektur komputer biasanya terbagi menjadi tiga kategori jalur, yaitu...",
+        question: "Sistem bus pada arsitektur komputer umumnya terbagi menjadi tiga kategori jalur, yaitu...",
         options: [
           "Data Bus, Address Bus, dan Control Bus",
           "Input Bus, Output Bus, dan Memory Bus",
@@ -67,18 +67,78 @@ export const quizzes = [
           "Serial Bus, Parallel Bus, dan Optical Bus"
         ],
         correctAnswer: 0,
-        explanation: "Tiga kelompok jalur bus sistem standar adalah Address Bus (alamat), Data Bus (data), dan Control Bus (sinyal kendali operasional)."
+        explanation: "Tiga jalur bus sistem standar adalah Address Bus (membawa alamat), Data Bus (membawa data), dan Control Bus (membawa sinyal kendali)."
+      },
+      {
+        id: 6,
+        question: "Pada komputer generasi ketiga (1964–1971), kemampuan menjalankan beberapa tugas sekaligus (multitasking) mulai berkembang berkat penggunaan...",
+        options: [
+          "Tabung vakum ganda",
+          "Integrated Circuit (IC)",
+          "Komputasi kuantum",
+          "Pita kertas berlubang"
+        ],
+        correctAnswer: 1,
+        explanation: "Teknologi Integrated Circuit (IC) mengintegrasikan banyak komponen dalam satu chip silikon sehingga melahirkan sistem operasi modern yang mendukung multitasking."
+      },
+      {
+        id: 7,
+        question: "Istilah 'Von Neumann Bottleneck' merujuk pada keterbatasan kinerja akibat...",
+        options: [
+          "Monitor yang terlalu kecil",
+          "Kapasitas keyboard yang terbatas",
+          "Penggunaan satu jalur bus yang sama secara bergantian untuk instruksi dan data",
+          "Ketiadaan sistem operasi pada komputer modern"
+        ],
+        correctAnswer: 2,
+        explanation: "Karena instruksi dan data berbagi jalur bus dan memori yang sama, kecepatan CPU dapat tertahan saat harus mengambil keduanya secara bergantian."
+      },
+      {
+        id: 8,
+        question: "Di bawah ini yang termasuk contoh System Software adalah...",
+        options: [
+          "Pengolah kata dan peramban web",
+          "Sistem operasi Linux dan driver perangkat keras",
+          "Keyboard dan mouse",
+          "Analis sistem dan programmer"
+        ],
+        correctAnswer: 1,
+        explanation: "System software meliputi sistem operasi (Linux, Windows, macOS) dan driver yang mengelola perangkat keras."
+      },
+      {
+        id: 9,
+        question: "Dalam komponen sistem komputer modern, pihak yang mengoperasikan, memprogram, dan mengelola sistem disebut...",
+        options: [
+          "Hardware",
+          "Firmware",
+          "Middleware",
+          "Brainware"
+        ],
+        correctAnswer: 3,
+        explanation: "Brainware adalah elemen manusia yang berinteraksi dengan dan mengelola sistem komputer, mulai dari end-user hingga programmer."
+      },
+      {
+        id: 10,
+        question: "Pada siklus Input–Proses–Output ketika pengguna menekan tombol huruf 'A' di keyboard, perangkat yang merender matriks piksel ke layar monitor adalah...",
+        options: [
+          "GPU (Graphics Processing Unit)",
+          "Hard Disk Drive",
+          "Power Supply",
+          "I/O Scanner"
+        ],
+        correctAnswer: 0,
+        explanation: "Setelah CPU memproses kode ASCII huruf 'A' dan menyimpannya di RAM, GPU merender matriks piksel untuk ditampilkan pada layar monitor."
       }
     ]
   },
   {
     chapterId: 2,
     title: "Quiz Bab 2: Arsitektur dan Cara Kerja CPU",
-    description: "Evaluasi pemahaman tentang komponen internal prosesor dan tahapan siklus instruksi mesin.",
-    timeLimitMinutes: 5,
+    description: "Evaluasi pemahaman tentang komponen internal prosesor, register, siklus instruksi mesin, serta perbandingan CISC dan RISC.",
+    timeLimitMinutes: 10,
     questions: [
       {
-        id: 6,
+        id: 11,
         question: "Komponen di dalam CPU yang bertugas melakukan perhitungan matematis dan perbandingan logis adalah...",
         options: [
           "Control Unit (CU)",
@@ -87,10 +147,10 @@ export const quizzes = [
           "Memory Address Register (MAR)"
         ],
         correctAnswer: 1,
-        explanation: "ALU (Arithmetic Logic Unit) adalah sirkuit digital terintegrasi yang menjalankan operasi aritmatika (penjumlahan/pengurangan) dan operasi logika (AND/OR/XOR)."
+        explanation: "ALU menjalankan operasi aritmatika (tambah, kurang, kali, bagi) dan operasi logika maupun perbandingan (AND, OR, NOT, XOR)."
       },
       {
-        id: 7,
+        id: 12,
         question: "Register yang berfungsi menyimpan alamat memori dari instruksi berikutnya yang akan dieksekusi adalah...",
         options: [
           "Instruction Register (IR)",
@@ -99,22 +159,22 @@ export const quizzes = [
           "Memory Data Register (MDR)"
         ],
         correctAnswer: 2,
-        explanation: "Program Counter (PC) selalu menunjuk pada alamat memori berikutnya yang akan diambil (fetch) oleh prosesor."
+        explanation: "Program Counter (PC) selalu menunjuk alamat memori instruksi selanjutnya yang akan diambil (fetch) oleh CPU."
       },
       {
-        id: 8,
+        id: 13,
         question: "Urutan tahapan dasar dalam siklus instruksi (Instruction Cycle) CPU adalah...",
         options: [
-          "Execute -> Fetch -> Decode -> Store",
-          "Decode -> Fetch -> Store -> Execute",
-          "Fetch -> Decode -> Execute -> Store (Write-back)",
-          "Store -> Decode -> Fetch -> Execute"
+          "Execute → Fetch → Decode → Store",
+          "Decode → Fetch → Store → Execute",
+          "Fetch → Decode → Execute → Store (Write-back)",
+          "Store → Decode → Fetch → Execute"
         ],
         correctAnswer: 2,
-        explanation: "Siklus instruksi standar diawali dari Fetch (mengambil instruksi dari RAM), Decode (menerjemahkan instruksi), Execute (menjalankan perintah), dan Store/Write-back (menyimpan hasil)."
+        explanation: "Siklus instruksi standar dimulai dari Fetch (ambil), Decode (terjemahkan), Execute (jalankan), lalu Store/Write-back (simpan hasil)."
       },
       {
-        id: 9,
+        id: 14,
         question: "Apakah peran utama dari Control Unit (CU) di dalam CPU?",
         options: [
           "Menyimpan data file pengguna secara permanen",
@@ -123,42 +183,102 @@ export const quizzes = [
           "Merender piksel grafis pada layar monitor"
         ],
         correctAnswer: 1,
-        explanation: "Control Unit menginterpretasikan instruksi mesin di Instruction Register dan memicu sinyal kendali yang sesuai ke ALU, register, dan bus memori."
+        explanation: "Control Unit menginterpretasikan instruksi di dalam IR dan mengirimkan sinyal kendali ke ALU, register, dan bus memori."
       },
       {
-        id: 10,
+        id: 15,
         question: "Perbedaan mendasar antara arsitektur RISC dan CISC adalah...",
         options: [
-          "RISC menggunakan set instruksi sederhana dan berukuran seragam, sedangkan CISC memiliki instruksi beragam dan kompleks",
+          "RISC menggunakan set instruksi sederhana dan berukuran tetap, sedangkan CISC memiliki instruksi beragam dan kompleks",
           "CISC hanya digunakan pada smartphone bertenaga baterai",
           "RISC tidak memiliki register internal sama sekali",
           "CISC tidak memerlukan tahap decode instruksi"
         ],
         correctAnswer: 0,
-        explanation: "RISC (Reduced Instruction Set Computer) fokus pada instruksi yang disederhanakan agar selesai dalam satu siklus, sedangkan CISC (Complex) menyediakan instruksi kompleks yang dapat mencakup banyak operasi sekaligus."
+        explanation: "RISC menekankan instruksi sederhana berukuran tetap untuk eksekusi cepat dan hemat daya, sedangkan CISC menyediakan banyak instruksi kompleks."
+      },
+      {
+        id: 16,
+        question: "Register di dalam CPU yang bertugas menyimpan instruksi biner yang sedang didekode saat ini adalah...",
+        options: [
+          "Program Counter (PC)",
+          "Instruction Register (IR)",
+          "Accumulator (AC)",
+          "Memory Address Register (MAR)"
+        ],
+        correctAnswer: 1,
+        explanation: "Instruction Register (IR) menampung instruksi yang baru saja diambil dari memori agar dapat dipecah dan diterjemahkan oleh Control Unit."
+      },
+      {
+        id: 17,
+        question: "Register yang berfungsi menyimpan hasil sementara dari operasi perhitungan ALU disebut...",
+        options: [
+          "Accumulator (AC)",
+          "Instruction Register (IR)",
+          "Program Counter (PC)",
+          "Status Bus"
+        ],
+        correctAnswer: 0,
+        explanation: "Accumulator (AC) secara khusus menyimpan nilai hasil sementara dari operasi aritmatika atau logika yang baru dilakukan ALU."
+      },
+      {
+        id: 18,
+        question: "Pada tahap Decode dalam siklus instruksi, instruksi biner di dalam IR dipecah menjadi dua bagian utama, yaitu...",
+        options: [
+          "Input dan Output",
+          "RAM dan ROM",
+          "Opcode dan Operan",
+          "Cache dan Register"
+        ],
+        correctAnswer: 2,
+        explanation: "Opcode menentukan jenis operasi yang harus dijalankan, sedangkan operan menunjukkan data atau alamat register/memori yang terlibat."
+      },
+      {
+        id: 19,
+        question: "Manakah di bawah ini yang merupakan contoh prosesor berbasis arsitektur RISC?",
+        options: [
+          "Intel x86-64 klasik",
+          "AMD64",
+          "Zilog Z80",
+          "ARM dan RISC-V"
+        ],
+        correctAnswer: 3,
+        explanation: "ARM dan RISC-V adalah contoh arsitektur RISC yang terkenal efisien dalam konsumsi daya dan banyak dipakai pada perangkat mobile serta laptop modern."
+      },
+      {
+        id: 20,
+        question: "Perbedaan fungsi antara MAR (Memory Address Register) dan MDR (Memory Data Register) adalah...",
+        options: [
+          "MAR menyimpan alamat memori yang diakses, sedangkan MDR menyimpan data yang dibaca atau ditulis",
+          "MAR menyimpan file permanen, sedangkan MDR menyimpan sistem operasi",
+          "MAR hanya dipakai untuk instruksi grafis, sedangkan MDR untuk audio",
+          "Keduanya memiliki fungsi yang sama persis dengan SSD"
+        ],
+        correctAnswer: 0,
+        explanation: "MAR menunjuk alamat memori tujuan pada Address Bus, sedangkan MDR menampung data yang mengalir lewat Data Bus."
       }
     ]
   },
   {
     chapterId: 3,
     title: "Quiz Bab 3: Sistem Memori Komputer",
-    description: "Uji pengetahuan seputar hierarki memori, perbedaan SRAM vs DRAM, dan konsep memori virtual.",
-    timeLimitMinutes: 5,
+    description: "Uji pengetahuan seputar hierarki memori, perbedaan SRAM vs DRAM, mekanisme cache, prinsip lokalitas, dan memori virtual.",
+    timeLimitMinutes: 10,
     questions: [
       {
-        id: 11,
+        id: 21,
         question: "Urutan hierarki memori dari yang tercepat ke yang terlambat adalah...",
         options: [
-          "Hard Disk -> RAM -> Cache L1 -> Register",
-          "Register -> Cache L1 -> RAM -> Penyimpanan Sekunder (SSD/HDD)",
-          "RAM -> Register -> SSD -> Cache L2",
-          "Cache L3 -> Register -> RAM -> SSD"
+          "Hard Disk → RAM → Cache L1 → Register",
+          "Register → Cache L1 → RAM → Penyimpanan Sekunder (SSD/HDD)",
+          "RAM → Register → SSD → Cache L2",
+          "Cache L3 → Register → RAM → SSD"
         ],
         correctAnswer: 1,
-        explanation: "Register adalah yang paling cepat (on-die core), diikuti Cache CPU (SRAM), RAM utama (DRAM), dan terakhir SSD/HDD."
+        explanation: "Register berada langsung di inti prosesor sehingga paling cepat, diikuti cache (SRAM), RAM (DRAM), lalu SSD/HDD."
       },
       {
-        id: 12,
+        id: 22,
         question: "Mengapa memori jenis DRAM (Dynamic RAM) memerlukan siklus penyegaran (refresh cycle) secara berkala?",
         options: [
           "Karena muatan listrik pada kapasitor sel memori mengalami kebocoran seiring waktu",
@@ -167,10 +287,10 @@ export const quizzes = [
           "Untuk memindahkan data secara permanen ke ROM"
         ],
         correctAnswer: 0,
-        explanation: "Sel DRAM terdiri dari 1 transistor dan 1 kapasitor. Muatan kapasitor secara perlahan bocor sehingga harus diisi ulang (refresh) ribuan kali per detik agar data tidak hilang."
+        explanation: "Sel DRAM menggunakan 1 transistor dan 1 kapasitor; muatan kapasitor perlahan bocor sehingga wajib di-refresh ribuan kali per detik."
       },
       {
-        id: 13,
+        id: 23,
         question: "Prinsip yang menyatakan bahwa data di sekitar alamat yang baru saja diakses kemungkinan besar akan segera diakses berikutnya disebut...",
         options: [
           "Lokalitas Temporal",
@@ -179,10 +299,10 @@ export const quizzes = [
           "Prinsip Amdahl"
         ],
         correctAnswer: 1,
-        explanation: "Lokalitas Spasial (Spatial Locality) mengacu pada kecenderungan program mengakses data yang lokasinya berdekatan dalam ruang alamat memori."
+        explanation: "Lokalitas spasial menjelaskan kecenderungan program mengakses lokasi memori yang berdekatan, seperti elemen-elemen array berurutan."
       },
       {
-        id: 14,
+        id: 24,
         question: "Kondisi di mana CPU mencari data di cache memori dan data tersebut berhasil ditemukan dinamakan...",
         options: [
           "Cache Miss",
@@ -191,31 +311,91 @@ export const quizzes = [
           "Buffer Overflow"
         ],
         correctAnswer: 1,
-        explanation: "Cache Hit adalah peristiwa berhasil ditemukannya blok data yang diminta CPU di dalam cache, sehingga CPU tidak perlu mengakses RAM yang lebih lambat."
+        explanation: "Cache Hit terjadi saat data ditemukan di cache sehingga CPU tidak perlu mengambilnya dari RAM yang lebih lambat."
       },
       {
-        id: 15,
+        id: 25,
         question: "Apakah fungsi utama dari Memori Virtual pada sistem operasi modern?",
         options: [
           "Menggantikan fungsi prosesor saat beban tinggi",
-          "Memperluas ruang alamat memori fisik dengan memanfaatkan penyimpanan sekunder (disk swap/paging)",
+          "Memperluas ruang alamat memori logis dengan memanfaatkan RAM fisik dan penyimpanan sekunder (swap/pagefile)",
           "Menghilangkan kebutuhan akan keping RAM fisik di motherboard",
           "Mempercepat putaran kipas pendingin komputer"
         ],
         correctAnswer: 1,
-        explanation: "Memori virtual memetakan ruang memori logis ke RAM fisik dan ruang paging di disk, memberikan kapasitas memori yang seolah-olah jauh lebih besar bagi aplikasi."
+        explanation: "Memori virtual menggabungkan RAM dan ruang disk untuk memberi ilusi ruang memori luas serta isolasi alamat bagi setiap proses."
+      },
+      {
+        id: 26,
+        question: "Jenis memori manakah yang bersifat non-volatil dan biasanya menyimpan firmware BIOS/UEFI?",
+        options: [
+          "SRAM",
+          "DRAM",
+          "ROM (Read-Only Memory)",
+          "Register CPU"
+        ],
+        correctAnswer: 2,
+        explanation: "ROM bersifat non-volatil sehingga data firmware BIOS/UEFI tetap tersimpan meski daya listrik dimatikan."
+      },
+      {
+        id: 27,
+        question: "Mengapa SRAM (Static RAM) lebih sering dipakai untuk cache CPU daripada RAM utama?",
+        options: [
+          "Karena harganya sangat murah dan kapasitasnya mencapai terabyte",
+          "Karena sangat cepat tanpa memerlukan siklus refresh, tetapi biaya per bitnya mahal",
+          "Karena data SRAM tidak hilang saat listrik mati",
+          "Karena tidak membutuhkan transistor sama sekali"
+        ],
+        correctAnswer: 1,
+        explanation: "SRAM memakai flip-flop 6 transistor per bit yang sangat cepat dan tidak perlu refresh, namun mahal dan memakan area chip."
+      },
+      {
+        id: 28,
+        question: "Contoh penerapan Lokalitas Temporal dalam eksekusi program adalah...",
+        options: [
+          "Membaca variabel penghitung yang sama berulang-ulang di dalam loop",
+          "Mematikan komputer untuk membersihkan RAM",
+          "Menyimpan gambar ke cloud storage",
+          "Mengganti kabel jaringan LAN"
+        ],
+        correctAnswer: 0,
+        explanation: "Lokalitas temporal terjadi saat data yang baru saja diakses kemungkinan besar segera diakses kembali dalam waktu dekat."
+      },
+      {
+        id: 29,
+        question: "Dalam sistem memori virtual, blok berukuran tetap yang dipetakan ke Page Frame di RAM fisik disebut...",
+        options: [
+          "Sector",
+          "Nibble",
+          "Opcode",
+          "Page"
+        ],
+        correctAnswer: 3,
+        explanation: "Sistem memori virtual membagi ruang alamat logis menjadi blok berukuran tetap bernama Page yang dipetakan ke Page Frame di RAM."
+      },
+      {
+        id: 30,
+        question: "Unit perangkat keras yang bertugas mempercepat penerjemahan alamat virtual ke alamat fisik adalah...",
+        options: [
+          "ALU (Arithmetic Logic Unit)",
+          "MMU (Memory Management Unit)",
+          "GPU (Graphics Processing Unit)",
+          "I/O Controller"
+        ],
+        correctAnswer: 1,
+        explanation: "MMU (Memory Management Unit) bersama TLB menerjemahkan alamat virtual menjadi alamat fisik RAM secara cepat."
       }
     ]
   },
   {
     chapterId: 4,
     title: "Quiz Bab 4: Operasi Aritmatika dan Logika",
-    description: "Evaluasi pemahaman sistem bilangan biner, heksadesimal, gerbang logika, dan komplemen dua.",
-    timeLimitMinutes: 5,
+    description: "Evaluasi pemahaman sistem bilangan biner, heksadesimal, Two's Complement, gerbang logika, dan sirkuit adder.",
+    timeLimitMinutes: 10,
     questions: [
       {
-        id: 16,
-        question: "Berapa nilai desimal dari bilangan biner 8-bit tak bertanda `00101010`?",
+        id: 31,
+        question: "Berapa nilai desimal dari bilangan biner 8-bit tak bertanda 00101010?",
         options: [
           "38",
           "42",
@@ -223,10 +403,10 @@ export const quizzes = [
           "84"
         ],
         correctAnswer: 1,
-        explanation: "Perhitungan biner: 32 + 8 + 2 = 42."
+        explanation: "Perhitungan bobot biner: 32 + 8 + 2 = 42."
       },
       {
-        id: 17,
+        id: 32,
         question: "Gerbang logika manakah yang menghasilkan output bernilai 1 jika dan hanya jika kedua inputnya bernilai berbeda?",
         options: [
           "AND",
@@ -235,11 +415,11 @@ export const quizzes = [
           "NAND"
         ],
         correctAnswer: 2,
-        explanation: "Gerbang XOR menghasilkan 1 jika salah satu input 1 dan input lainnya 0. Jika kedua input bernilai sama (0,0 atau 1,1), outputnya 0."
+        explanation: "Gerbang XOR menghasilkan 1 saat input berbeda (0,1 atau 1,0) dan 0 saat kedua input sama (0,0 atau 1,1)."
       },
       {
-        id: 18,
-        question: "Bagaimanakah representasi heksadesimal dari nilai biner `1100 1011`?",
+        id: 33,
+        question: "Bagaimanakah representasi heksadesimal dari nilai biner 1100 1011?",
         options: [
           "CB",
           "BC",
@@ -247,54 +427,114 @@ export const quizzes = [
           "D9"
         ],
         correctAnswer: 0,
-        explanation: "1100 dalam biner adalah 12 (huruf C) dan 1011 adalah 11 (huruf B), sehingga menjadi CB."
+        explanation: "1100 adalah 12 (huruf C) dan 1011 adalah 11 (huruf B), sehingga representasi heksadesimalnya adalah CB."
       },
       {
-        id: 19,
-        question: "Mengapa sistem Two's Complement (Komplemen Dua) menjadi standar representasi bilangan bulat bertanda di komputer?",
+        id: 34,
+        question: "Mengapa sistem Two's Complement menjadi standar representasi bilangan bulat bertanda di komputer?",
         options: [
           "Karena hanya bisa merepresentasikan bilangan genap",
-          "Karena operasi pengurangan dapat dilakukan menggunakan sirkuit penjumlahan yang sama tanpa sirkuit pengurang terpisah",
+          "Karena operasi pengurangan dapat memakai sirkuit penjumlah yang sama tanpa sirkuit pengurang terpisah",
           "Karena tidak membutuhkan bit tanda sama sekali",
           "Karena hanya membutuhkan 4 bit memori untuk seluruh angka"
         ],
         correctAnswer: 1,
-        explanation: "Dalam Two's Complement, perhitungan A - B setara dengan A + (-B), sehingga sirkuit adder yang sama dapat digunakan untuk penjumlahan dan pengurangan."
+        explanation: "Dalam Two's Complement, A − B setara dengan A + (−B), sehingga satu rangkaian adder cukup untuk penjumlahan dan pengurangan."
       },
       {
-        id: 20,
+        id: 35,
         question: "Perbedaan utama antara Half Adder dan Full Adder dalam sirkuit aritmatika digital adalah...",
         options: [
           "Half Adder hanya bisa menjumlahkan angka desimal",
-          "Full Adder memiliki input Carry In (Cin) untuk menerima sisa bawaan dari posisi bit sebelumnya",
+          "Full Adder memiliki input Carry In untuk menerima sisa bawaan dari posisi bit sebelumnya",
           "Half Adder memiliki 3 output terpisah",
           "Full Adder tidak memerlukan gerbang logika XOR"
         ],
         correctAnswer: 1,
-        explanation: "Full Adder dapat memproses 3 input: dua bit yang dijumlahkan (A dan B) serta Carry In dari kolom bit lebih rendah sebelumnya."
+        explanation: "Full Adder memproses 3 input (A, B, dan Carry In) sehingga dapat dirangkai menjadi penjumlah multi-bit."
+      },
+      {
+        id: 36,
+        question: "Satu byte (8 bit) dapat merepresentasikan berapa banyak kombinasi nilai unik?",
+        options: [
+          "128 kombinasi",
+          "64 kombinasi",
+          "256 kombinasi",
+          "512 kombinasi"
+        ],
+        correctAnswer: 2,
+        explanation: "Jumlah kombinasi dari n bit adalah 2 pangkat n. Untuk 8 bit, 2⁸ = 256 kombinasi nilai unik."
+      },
+      {
+        id: 37,
+        question: "Satu digit heksadesimal tepat setara dengan berapa bit biner?",
+        options: [
+          "4 bit (1 nibble)",
+          "2 bit",
+          "8 bit (1 byte)",
+          "16 bit"
+        ],
+        correctAnswer: 0,
+        explanation: "Karena 16 = 2⁴, setiap 1 digit heksadesimal (0–F) mewakili tepat 4 bit biner atau 1 nibble."
+      },
+      {
+        id: 38,
+        question: "Pasangan gerbang logika yang dikenal sebagai 'gerbang universal' karena dapat membentuk seluruh gerbang lain adalah...",
+        options: [
+          "AND dan OR",
+          "NAND dan NOR",
+          "XOR dan NOT",
+          "OR dan XOR"
+        ],
+        correctAnswer: 1,
+        explanation: "NAND dan NOR bersifat functionally complete (universal) sehingga kombinasi keduanya dapat merekonstruksi semua gerbang logika lain."
+      },
+      {
+        id: 39,
+        question: "Berapakah representasi Two's Complement 8-bit untuk bilangan -5 (jika +5 = 0000 0101)?",
+        options: [
+          "1000 0101",
+          "1111 1010",
+          "1111 0101",
+          "1111 1011"
+        ],
+        correctAnswer: 3,
+        explanation: "Inversi bit dari 0000 0101 adalah 1111 1010 (One's Complement), lalu ditambah 1 menghasilkan 1111 1011."
+      },
+      {
+        id: 40,
+        question: "Berapa rentang bilangan bulat bertanda (signed) yang dapat disimpan oleh format Two's Complement 8-bit?",
+        options: [
+          "-128 hingga +127",
+          "0 hingga 255",
+          "-255 hingga +255",
+          "-64 hingga +63"
+        ],
+        correctAnswer: 0,
+        explanation: "Pada Two's Complement 8-bit, bit paling kiri adalah bit tanda sehingga rentangnya adalah −128 hingga +127."
       }
     ]
   },
   {
     chapterId: 5,
     title: "Quiz Bab 5: Pipeline dan Pemrosesan Paralel",
-    description: "Uji pemahaman konsep eksekusi pipeline prosesor, hazard, dan taksonomi komputer paralel.",
-    timeLimitMinutes: 5,
+    description: "Uji pemahaman konsep eksekusi pipeline prosesor, 5 tahap RISC, hazard pipeline, dan taksonomi Flynn.",
+    timeLimitMinutes: 10,
     questions: [
       {
-        id: 21,
+        id: 41,
         question: "Tujuan utama penerapan teknik pipelining pada mikroprosesor adalah...",
         options: [
           "Mengurangi konsumsi listrik komputer menjadi nol",
-          "Meningkatkan throughput eksekusi instruksi per satuan waktu melalui eksekusi tumpang tindih (overlapping)",
+          "Meningkatkan throughput eksekusi instruksi per satuan waktu melalui eksekusi tumpang tindih (overlap)",
           "Memperbesar kapasitas penyimpanan hard disk",
           "Menghapus kebutuhan akan memori RAM"
         ],
         correctAnswer: 1,
-        explanation: "Pipelining memungkinkan beberapa instruksi berada dalam berbagai tahap pemrosesan secara bersamaan, sehingga mendekati 1 instruksi selesai per siklus clock."
+        explanation: "Pipelining membuat beberapa instruksi berada di tahap berbeda secara bersamaan, meningkatkan throughput mendekati 1 instruksi per siklus clock."
       },
       {
-        id: 22,
+        id: 42,
         question: "Manakah yang BUKAN merupakan tahapan standar pada pipeline 5-tahap RISC klasik?",
         options: [
           "Instruction Fetch (IF)",
@@ -303,11 +543,11 @@ export const quizzes = [
           "Write Back (WB)"
         ],
         correctAnswer: 2,
-        explanation: "Tahapan standar 5-tahap RISC adalah IF (Fetch), ID (Decode), EX (Execute), MEM (Memory), dan WB (Write Back). Kompilasi adalah proses software, bukan tahap pipeline CPU."
+        explanation: "5 tahap klasik RISC adalah IF, ID, EX, MEM, dan WB. Kompilasi merupakan proses perangkat lunak, bukan tahap pipeline CPU."
       },
       {
-        id: 23,
-        question: "Kondisi ketika sebuah instruksi membutuhkan data yang sedang diproses oleh instruksi sebelumnya dan belum selesai ditulis dinamakan...",
+        id: 43,
+        question: "Kondisi ketika sebuah instruksi membutuhkan data hasil dari instruksi sebelumnya yang belum selesai ditulis dinamakan...",
         options: [
           "Structural Hazard",
           "Data Hazard",
@@ -315,11 +555,11 @@ export const quizzes = [
           "Hardware Interrupt"
         ],
         correctAnswer: 1,
-        explanation: "Data Hazard terjadi ketika ada ketergantungan data antara instruksi yang berdekatan di dalam pipa eksekusi."
+        explanation: "Data Hazard terjadi akibat ketergantungan data (misalnya Read-After-Write / RAW) antarinstruksi yang berdekatan di pipeline."
       },
       {
-        id: 24,
-        question: "Berdasarkan Taksonomi Flynn, arsitektur komputasi di mana satu instruksi seragam diterapkan secara simultan pada sekumpulan banyak data (seperti pada prosesor grafis / GPU) disebut...",
+        id: 44,
+        question: "Berdasarkan Taksonomi Flynn, arsitektur di mana satu instruksi seragam diterapkan secara simultan pada banyak data (seperti pada GPU) disebut...",
         options: [
           "SISD (Single Instruction, Single Data)",
           "SIMD (Single Instruction, Multiple Data)",
@@ -327,19 +567,79 @@ export const quizzes = [
           "MIMD (Multiple Instruction, Multiple Data)"
         ],
         correctAnswer: 1,
-        explanation: "SIMD (Single Instruction, Multiple Data) menjalankan satu operasi yang sama (misalnya perkalian vektor) pada banyak elemen data sekaligus."
+        explanation: "SIMD mengeksekusi satu operasi seragam pada banyak elemen data secara paralel, sangat efektif untuk grafis GPU dan instruksi vektor."
       },
       {
-        id: 25,
-        question: "Solusi perangkat keras modern untuk mengatasi Control Hazard (Branch Hazard) akibat instruksi percabangan bersyarat (if-else) adalah...",
+        id: 45,
+        question: "Solusi perangkat keras modern untuk mengatasi Control Hazard (Branch Hazard) akibat percabangan if-else adalah...",
         options: [
           "Mematikan prosesor sementara waktu",
-          "Branch Prediction (prediksi percabangan) dan Speculative Execution",
+          "Branch Prediction dan Speculative Execution",
           "Mengubah semua program menjadi kode tanpa percabangan",
           "Menghapus register Program Counter"
         ],
         correctAnswer: 1,
-        explanation: "Branch Prediction memprediksi arah cabang sebelum dievaluasi, dan Speculative Execution mengeksekusi instruksi di jalur prediksi tersebut untuk mencegah stall pipeline."
+        explanation: "Branch Prediction menebak arah cabang sebelum dievaluasi, lalu Speculative Execution menjalankan instruksi jalur prediksi untuk mencegah stall."
+      },
+      {
+        id: 46,
+        question: "Tahap pada pipeline 5-tahap RISC yang bertugas mengakses RAM atau cache untuk instruksi load/store adalah...",
+        options: [
+          "IF (Instruction Fetch)",
+          "ID (Instruction Decode)",
+          "MEM (Memory Access)",
+          "WB (Write Back)"
+        ],
+        correctAnswer: 2,
+        explanation: "Tahap MEM menangani pembacaan maupun penulisan data ke memori utama/cache khusus untuk instruksi load dan store."
+      },
+      {
+        id: 47,
+        question: "Konflik perangkat keras ketika dua instruksi dalam pipeline berebut unit fisik yang sama pada siklus clock yang sama disebut...",
+        options: [
+          "Structural Hazard",
+          "Data Hazard",
+          "Control Hazard",
+          "Clock Hazard"
+        ],
+        correctAnswer: 0,
+        explanation: "Structural Hazard terjadi saat sumber daya perangkat keras tidak mencukupi untuk melayani dua instruksi secara bersamaan."
+      },
+      {
+        id: 48,
+        question: "Teknik apa yang digunakan untuk mengirim langsung hasil operasi dari tahap EX ke instruksi berikutnya tanpa menunggu tahap WB untuk mengurangi Data Hazard?",
+        options: [
+          "Paging",
+          "Forwarding / Bypassing",
+          "Multitasking",
+          "Swapping"
+        ],
+        correctAnswer: 1,
+        explanation: "Forwarding atau bypassing menyalurkan hasil perhitungan lebih awal langsung ke input ALU instruksi berikutnya guna meminimalkan stall."
+      },
+      {
+        id: 49,
+        question: "Prosesor Multi-Core modern dan klaster superkomputer termasuk ke dalam kategori Taksonomi Flynn...",
+        options: [
+          "SISD",
+          "SIMD",
+          "MISD",
+          "MIMD"
+        ],
+        correctAnswer: 3,
+        explanation: "MIMD (Multiple Instruction, Multiple Data) memungkinkan banyak inti prosesor mengeksekusi instruksi dan data berbeda secara simultan."
+      },
+      {
+        id: 50,
+        question: "Apakah efek penerapan pipelining terhadap latensi satu instruksi tunggal dibandingkan prosesor non-pipelined?",
+        options: [
+          "Latensi satu instruksi menjadi nol detik",
+          "Latensi satu instruksi secara teori tetap sama (atau sedikit bertambah karena overhead register pipeline), sementara throughput meningkat",
+          "Throughput turun menjadi setengahnya",
+          "Jumlah tahapan instruksi berkurang menjadi satu"
+        ],
+        correctAnswer: 1,
+        explanation: "Pipelining mempercepat jumlah instruksi selesai per satuan waktu (throughput), bukan memperpendek total waktu satu instruksi tunggal (latensi)."
       }
     ]
   }

@@ -11,7 +11,7 @@
             Quiz Arsitektur Komputer
           </h2>
           <p class="text-xs sm:text-sm text-sky-100 max-w-xl leading-relaxed">
-            Setiap bab memiliki evaluasi 5 soal pilihan ganda. Quiz bab akan terbuka secara otomatis setelah Anda menandai materi bab terkait sebagai <strong>Selesai</strong>.
+            Setiap bab memiliki evaluasi 10 soal pilihan ganda. Quiz bab akan terbuka secara otomatis setelah Anda menandai materi bab terkait sebagai <strong>Selesai</strong>.
           </p>
         </div>
         <div class="hidden sm:block flex-shrink-0">

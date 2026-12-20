@@ -224,6 +224,13 @@
             Masuk
           </router-link>
         </div>
+
+        <div class="mt-4 text-center">
+          <router-link to="/" class="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-[#087cc1] transition-colors">
+            <span>←</span>
+            <span>Kembali ke Beranda</span>
+          </router-link>
+        </div>
       </div>
     </div>
   </div>

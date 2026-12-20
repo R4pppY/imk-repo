@@ -4,6 +4,12 @@ import { useAuthStore } from '../stores/authStore'
 const routes = [
   {
     path: '/',
+    name: 'Landing',
+    component: () => import('../views/LandingPage.vue'),
+    meta: { title: 'REPO - Media Belajar Arsitektur & Organisasi Komputer', guestOnly: false }
+  },
+  {
+    path: '/splash',
     name: 'Splash',
     component: () => import('../views/S01Splash.vue'),
     meta: { title: 'REPO', guestOnly: false }
@@ -104,6 +110,9 @@ const router = createRouter({
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) {
       return savedPosition
+    }
+    if (to.hash) {
+      return { el: to.hash, behavior: 'smooth' }
     }
     return { top: 0 }
   }

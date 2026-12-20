@@ -87,6 +87,17 @@
           </p>
         </div>
 
+        <!-- Registration Success Alert -->
+        <div
+          v-if="successMessage"
+          class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-3 animate-fade-in"
+        >
+          <svg class="w-5 h-5 flex-shrink-0 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span>{{ successMessage }}</span>
+        </div>
+
         <!-- Session Expired Alert -->
         <div
           v-if="sessionMessage"
@@ -251,11 +262,15 @@ const showPassword = ref(false)
 const loading = ref(false)
 const errorMessage = ref('')
 const sessionMessage = ref('')
+const successMessage = ref('')
 const showForgotModal = ref(false)
 
 onMounted(() => {
   if (authStore.sessionExpiredMessage) {
     sessionMessage.value = authStore.sessionExpiredMessage
+  }
+  if (route.query.registered === '1') {
+    successMessage.value = 'Akun berhasil dibuat! Silakan masuk menggunakan email atau NRP kamu.'
   }
 })
 
@@ -296,6 +311,7 @@ async function handleLogin() {
   loading.value = true
   errorMessage.value = ''
   sessionMessage.value = ''
+  successMessage.value = ''
 
   try {
     await authStore.signIn(form.identifier, form.password)

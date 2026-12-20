@@ -331,7 +331,7 @@ async function handleRegister() {
 
   try {
     await authStore.signUp(form.name.trim(), form.nrp.trim(), form.email.trim(), form.password)
-    router.replace('/dashboard')
+    router.replace({ path: '/login', query: { registered: '1' } })
   } catch (err) {
     console.error('Registration error:', err)
     if (err.message.includes('already registered')) {

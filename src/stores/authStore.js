@@ -9,6 +9,7 @@ export const useAuthStore = defineStore('auth', () => {
   const sessionExpiredMessage = ref('')
   let initialized = false
   let initPromise = null
+  let isRegistering = false
 
   const isAuthenticated = computed(() => !!user.value)
   const displayName = computed(() => {
@@ -56,6 +57,7 @@ export const useAuthStore = defineStore('auth', () => {
       // Subscribe to auth state changes once
       supabase.auth.onAuthStateChange(async (event, session) => {
         if (event === 'SIGNED_IN' && session?.user) {
+          if (isRegistering) return
           const previousUserId = user.value?.id
           if (previousUserId && previousUserId !== session.user.id) {
             profile.value = null
@@ -112,9 +114,10 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  // Sign up with Name, NRP, Email, Password
+  // Sign up with Name, NRP, Email, Password (does NOT keep the user signed in)
   async function signUp(name, nrp, email, password) {
     loading.value = true
+    isRegistering = true
     const normalizedNrp = normalizeNrp(nrp)
     const normalizedEmail = (email || '').trim().toLowerCase()
     try {
@@ -145,9 +148,8 @@ export const useAuthStore = defineStore('auth', () => {
         throw error
       }
 
-      if (data?.user) {
-        user.value = data.user
-        // Insert/sync profile immediately
+      if (data?.user && data?.session) {
+        // Insert/sync profile while temporary signup session is active (for RLS auth.uid() = id)
         const newProfile = {
           id: data.user.id,
           name,
@@ -159,17 +161,30 @@ export const useAuthStore = defineStore('auth', () => {
         const { error: profileError } = await supabase.from('profiles').upsert(newProfile)
         if (profileError) {
           if (profileError.code === '23505') {
+            await supabase.auth.signOut().catch(() => {})
             throw new Error('NRP sudah terdaftar. Silakan gunakan NRP lain atau masuk ke akun Anda.')
           }
           console.warn('Gagal menyimpan profil tambahan:', profileError.message)
         }
-        profile.value = newProfile
       }
+
+      // Sign out immediately so user must log in manually via /login
+      try {
+        await supabase.auth.signOut()
+      } catch (signOutErr) {
+        console.warn('Gagal menutup sesi sementara setelah daftar:', signOutErr)
+      }
+      user.value = null
+      profile.value = null
+
       return { success: true, user: data.user }
     } catch (err) {
+      user.value = null
+      profile.value = null
       console.error('Error signUp:', err)
       throw err
     } finally {
+      isRegistering = false
       loading.value = false
     }
   }

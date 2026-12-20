@@ -6,19 +6,19 @@
         <div class="relative z-10">
           <!-- Logos: REPO + ITI -->
           <div class="flex items-center justify-between gap-3 mb-6">
-            <div class="w-12 h-12 rounded-2xl bg-white text-[#102b50] flex items-center justify-center font-extrabold text-2xl shadow-lg flex-shrink-0">
-              R
+            <div class="w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg flex-shrink-0">
+              <img
+                src="/logo-repo-icon.png"
+                alt="Logo REPO"
+                class="w-full h-full object-contain"
+              />
             </div>
-            <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white/95 shadow-sm">
+            <div class="p-1.5 rounded-xl bg-white/95 shadow-sm flex-shrink-0">
               <img
                 src="/logo-iti.png"
-                alt="Logo Institut Teknologi Indonesia"
-                class="w-7 h-7 object-contain flex-shrink-0"
+                alt="Logo ITI"
+                class="w-9 h-9 object-contain"
               />
-              <div class="leading-tight pr-1">
-                <p class="text-[10px] font-extrabold text-[#102b50] uppercase tracking-wide">ITI</p>
-                <p class="text-[9px] font-medium text-slate-500">Mahasiswa ITI</p>
-              </div>
             </div>
           </div>
           <h2 class="text-2xl lg:text-3xl font-extrabold leading-tight mb-3">
@@ -59,8 +59,12 @@
         <!-- Mobile Logo Header -->
         <div class="md:hidden flex flex-col items-center text-center mb-6">
           <div class="flex items-center justify-center gap-3 mb-2">
-            <div class="w-12 h-12 rounded-2xl bg-[#087cc1] flex items-center justify-center text-white font-extrabold text-xl shadow-md">
-              R
+            <div class="w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-md border border-slate-100">
+              <img
+                src="/logo-repo-icon.png"
+                alt="Logo REPO"
+                class="w-full h-full object-contain"
+              />
             </div>
             <span class="w-px h-8 bg-slate-200"></span>
             <img
@@ -71,7 +75,6 @@
           </div>
           <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Masuk ke REPO</h1>
           <p class="text-xs text-slate-500">Arsitektur dan Organisasi Komputer</p>
-          <p class="text-[11px] font-semibold text-[#087cc1] mt-1">Institut Teknologi Indonesia</p>
         </div>
 
         <!-- Desktop Header -->

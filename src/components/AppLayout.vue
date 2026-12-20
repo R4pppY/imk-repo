@@ -25,18 +25,13 @@
       </main>
 
       <!-- Institutional Footer -->
-      <footer class="px-4 sm:px-8 py-4 border-t border-slate-200/60 bg-white/60">
+      <footer class="px-4 sm:px-8 py-3 border-t border-slate-200/60 bg-white/60">
         <div class="max-w-7xl mx-auto flex items-center justify-center sm:justify-between gap-2 text-[11px] text-slate-400">
-          <div class="flex items-center gap-2">
-            <img
-              src="/logo-iti.png"
-              alt="Logo Institut Teknologi Indonesia"
-              class="w-5 h-5 object-contain flex-shrink-0"
-            />
-            <span class="font-semibold text-slate-500">Institut Teknologi Indonesia</span>
-            <span class="hidden sm:inline">•</span>
-            <span class="hidden sm:inline">Dikembangkan oleh Mahasiswa ITI</span>
-          </div>
+          <img
+            src="/logo-iti.png"
+            alt="Logo ITI"
+            class="w-7 h-7 object-contain flex-shrink-0"
+          />
           <span class="hidden sm:inline text-slate-400">REPO — Arsitektur &amp; Organisasi Komputer</span>
         </div>
       </footer>

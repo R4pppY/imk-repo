@@ -4,9 +4,13 @@
     @click="goToNext"
   >
     <div class="flex flex-col items-center text-center max-w-sm animate-fade-in">
-      <!-- Logo Icon matching Figma -->
-      <div class="w-24 h-24 rounded-3xl bg-[#087cc1] flex items-center justify-center text-white font-extrabold text-5xl shadow-2xl shadow-sky-500/40 mb-6 border border-sky-400/30 transform hover:scale-105 transition-transform duration-300">
-        R
+      <!-- Group Logo Icon -->
+      <div class="w-24 h-24 rounded-3xl bg-white flex items-center justify-center p-2 shadow-2xl shadow-sky-500/30 mb-6 transform hover:scale-105 transition-transform duration-300">
+        <img
+          src="/logo-repo-icon.png"
+          alt="Logo REPO"
+          class="w-full h-full object-contain"
+        />
       </div>
 
       <!-- App Name -->
@@ -30,18 +34,14 @@
       </div>
     </div>
 
-    <!-- Institutional Label -->
-    <div class="fixed bottom-8 left-0 right-0 flex items-center justify-center gap-2.5 px-4">
-      <div class="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+    <!-- Institutional Logo -->
+    <div class="fixed bottom-8 left-0 right-0 flex items-center justify-center px-4">
+      <div class="p-2 rounded-2xl bg-white/95 shadow-lg shadow-black/20">
         <img
           src="/logo-iti.png"
-          alt="Logo Institut Teknologi Indonesia"
-          class="w-7 h-7 object-contain flex-shrink-0"
+          alt="Logo ITI"
+          class="w-9 h-9 object-contain"
         />
-        <div class="text-left leading-tight">
-          <p class="text-[11px] font-bold text-white">Institut Teknologi Indonesia</p>
-          <p class="text-[10px] text-sky-200/80">Dikembangkan oleh Mahasiswa ITI</p>
-        </div>
       </div>
     </div>
   </div>

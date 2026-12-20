@@ -16,9 +16,11 @@
 
         <!-- Brand Icon for Mobile when no back button -->
         <router-link v-else to="/dashboard" class="md:hidden flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-[#087cc1] flex items-center justify-center text-white font-extrabold text-sm shadow-sm">
-            R
-          </div>
+          <img
+            src="/logo-repo-icon.png"
+            alt="Logo REPO"
+            class="w-8 h-8 rounded-lg object-contain flex-shrink-0"
+          />
           <span class="font-bold text-lg text-slate-900 tracking-tight">REPO</span>
           <span class="w-px h-5 bg-slate-200 mx-0.5"></span>
           <img
@@ -101,7 +103,7 @@
           />
           <div>
             <p class="font-semibold text-xs mb-0.5">Arsitektur & Organisasi Komputer</p>
-            <p class="text-[11px] leading-relaxed text-sky-800/90">Dikembangkan oleh mahasiswa <strong>Institut Teknologi Indonesia (ITI)</strong> sebagai media belajar interaktif.</p>
+            <p class="text-[11px] leading-relaxed text-sky-800/90">Platform ini dirancang khusus untuk membantu mahasiswa memahami konsep komputer secara terarah melalui materi, simulasi, dan quiz evaluasi.</p>
           </div>
         </div>
         <ul class="space-y-2 list-disc list-inside">

@@ -3,9 +3,11 @@
     <!-- Top Bar with Skip Button -->
     <div class="flex justify-between items-center pt-2">
       <div class="flex items-center gap-2">
-        <div class="w-8 h-8 rounded-xl bg-[#087cc1] flex items-center justify-center text-white font-extrabold text-sm shadow-sm">
-          R
-        </div>
+        <img
+          src="/logo-repo-icon.png"
+          alt="Logo REPO"
+          class="w-8 h-8 rounded-lg object-contain flex-shrink-0"
+        />
         <span class="font-bold text-lg text-slate-900">REPO</span>
         <span class="w-px h-5 bg-slate-200 mx-0.5"></span>
         <img

@@ -6,12 +6,21 @@
 CREATE TABLE IF NOT EXISTS public.profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   name TEXT NOT NULL,
+  nrp TEXT,
   email TEXT NOT NULL,
   role TEXT NOT NULL DEFAULT 'Mahasiswa',
   points INTEGER NOT NULL DEFAULT 0,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Ensure NRP column exists on existing deployments
+ALTER TABLE public.profiles
+  ADD COLUMN IF NOT EXISTS nrp TEXT;
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_profiles_nrp_unique
+  ON public.profiles (upper(btrim(nrp)))
+  WHERE nrp IS NOT NULL;
 
 -- RLS for profiles
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
@@ -103,26 +112,33 @@ DO $$ BEGIN
 END $$;
 
 -- Indexes for performance
+CREATE INDEX IF NOT EXISTS idx_profiles_nrp ON public.profiles(nrp);
 CREATE INDEX IF NOT EXISTS idx_chapter_progress_user ON public.chapter_progress(user_id);
 CREATE INDEX IF NOT EXISTS idx_quiz_attempts_user ON public.quiz_attempts(user_id);
 CREATE INDEX IF NOT EXISTS idx_badges_user ON public.badges(user_id);
 
 -- 5. Auto Profile Trigger on Signup
 CREATE OR REPLACE FUNCTION public.handle_new_user()
-RETURNS TRIGGER AS $$
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
 BEGIN
-  INSERT INTO public.profiles (id, name, email)
+  INSERT INTO public.profiles (id, name, email, nrp)
   VALUES (
     NEW.id,
     COALESCE(NEW.raw_user_meta_data->>'name', split_part(NEW.email, '@', 1)),
-    NEW.email
+    NEW.email,
+    NULLIF(upper(btrim(NEW.raw_user_meta_data->>'nrp')), '')
   )
   ON CONFLICT (id) DO UPDATE SET
     name = EXCLUDED.name,
-    email = EXCLUDED.email;
+    email = EXCLUDED.email,
+    nrp = COALESCE(EXCLUDED.nrp, public.profiles.nrp);
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$;
 
 DO $$ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'on_auth_user_created') THEN
@@ -131,3 +147,47 @@ DO $$ BEGIN
       FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
   END IF;
 END $$;
+
+-- 6. RPC Functions for NRP Registration Check & Email-or-NRP Login
+CREATE OR REPLACE FUNCTION public.is_nrp_taken(p_nrp TEXT)
+RETURNS BOOLEAN
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT CASE
+    WHEN p_nrp IS NULL OR btrim(p_nrp) = '' THEN false
+    ELSE EXISTS (
+      SELECT 1
+      FROM public.profiles
+      WHERE nrp IS NOT NULL
+        AND upper(btrim(nrp)) = upper(btrim(p_nrp))
+    )
+  END;
+$$;
+
+REVOKE ALL ON FUNCTION public.is_nrp_taken(TEXT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.is_nrp_taken(TEXT) TO anon, authenticated;
+
+CREATE OR REPLACE FUNCTION public.get_email_by_nrp(p_nrp TEXT)
+RETURNS TEXT
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT CASE
+    WHEN p_nrp IS NULL OR btrim(p_nrp) = '' THEN NULL
+    ELSE (
+      SELECT email
+      FROM public.profiles
+      WHERE nrp IS NOT NULL
+        AND upper(btrim(nrp)) = upper(btrim(p_nrp))
+      LIMIT 1
+    )
+  END;
+$$;
+
+REVOKE ALL ON FUNCTION public.get_email_by_nrp(TEXT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.get_email_by_nrp(TEXT) TO anon, authenticated;

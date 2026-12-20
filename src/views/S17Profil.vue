@@ -83,6 +83,37 @@
             <span class="text-slate-500 font-medium">Nama Lengkap</span>
             <span class="font-bold text-slate-900">{{ authStore.displayName }}</span>
           </div>
+          <div class="py-3 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-slate-500 font-medium">NRP</span>
+              <span v-if="authStore.userNrp && !editingNrp" class="font-bold text-slate-900 font-mono">
+                {{ authStore.userNrp }}
+              </span>
+              <button
+                v-else-if="!editingNrp"
+                type="button"
+                class="text-xs font-bold text-[#087cc1] hover:underline min-h-[32px] px-2"
+                @click="startEditNrp"
+              >
+                + Tambahkan NRP
+              </button>
+            </div>
+            <form v-if="editingNrp" class="flex flex-col sm:flex-row gap-2 pt-1" @submit.prevent="handleSaveNrp">
+              <input
+                v-model="nrpInput"
+                type="text"
+                placeholder="Contoh: 5025211001"
+                class="flex-1 px-3 py-2 rounded-xl border text-xs sm:text-sm font-mono text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#087cc1] min-h-[44px]"
+                :class="nrpError ? 'border-rose-400 bg-rose-50/30' : 'border-slate-200 bg-white'"
+              />
+              <div class="flex gap-2">
+                <Button type="submit" size="sm" variant="primary" :loading="savingNrp">Simpan</Button>
+                <Button type="button" size="sm" variant="outline" @click="cancelEditNrp">Batal</Button>
+              </div>
+            </form>
+            <p v-if="nrpError" class="text-[11px] text-rose-600 font-medium">{{ nrpError }}</p>
+            <p v-if="nrpSuccess" class="text-[11px] text-emerald-600 font-medium">{{ nrpSuccess }}</p>
+          </div>
           <div class="py-3 flex justify-between items-center">
             <span class="text-slate-500 font-medium">Email</span>
             <span class="font-bold text-slate-900 truncate max-w-[200px]">{{ authStore.user?.email || '-' }}</span>
@@ -156,6 +187,44 @@ const quizStore = useQuizStore()
 
 const showLogoutModal = ref(false)
 const loggingOut = ref(false)
+const editingNrp = ref(false)
+const nrpInput = ref('')
+const savingNrp = ref(false)
+const nrpError = ref('')
+const nrpSuccess = ref('')
+
+function startEditNrp() {
+  nrpInput.value = authStore.userNrp || ''
+  nrpError.value = ''
+  nrpSuccess.value = ''
+  editingNrp.value = true
+}
+
+function cancelEditNrp() {
+  editingNrp.value = false
+  nrpError.value = ''
+}
+
+async function handleSaveNrp() {
+  const value = nrpInput.value.trim()
+  if (!/^[a-zA-Z0-9]{5,20}$/.test(value)) {
+    nrpError.value = 'NRP harus 5-20 karakter huruf/angka tanpa spasi'
+    return
+  }
+
+  savingNrp.value = true
+  nrpError.value = ''
+  nrpSuccess.value = ''
+  try {
+    await authStore.updateNrp(value)
+    editingNrp.value = false
+    nrpSuccess.value = 'NRP berhasil disimpan. Sekarang Anda dapat login menggunakan NRP ini.'
+  } catch (err) {
+    nrpError.value = err.message || 'Gagal menyimpan NRP.'
+  } finally {
+    savingNrp.value = false
+  }
+}
 
 const userInitials = computed(() => {
   const name = authStore.displayName || 'YA'

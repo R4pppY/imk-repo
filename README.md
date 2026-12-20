@@ -56,12 +56,16 @@ Akses di browser: `http://localhost:4173`
 
 ## ⚙️ Tindakan Manual yang Perlu Dilakukan di Supabase Dashboard
 
-Untuk kelancaran alur registrasi dan login saat demo (tanpa perlu membuka inbox email untuk aktivasi akun):
-1. Buka [Supabase Dashboard](https://supabase.com/dashboard/project/guabruucisjqomiqtvbv) pada project **R4pppY's Project** (`guabruucisjqomiqtvbv`).
-2. Masuk ke menu **Authentication** > **Providers** > **Email**.
-3. Matikan opsi **"Confirm email"** (toggle ke posisi OFF / disabled).
-4. Klik **Save**.
-*(Dengan mematikan konfirmasi email, akun yang baru didaftarkan di halaman `/daftar` dapat langsung login dan masuk ke Dashboard tanpa verifikasi link email).*
+1. **Matikan Confirm Email** (untuk kelancaran alur registrasi dan login saat demo):
+   - Buka [Supabase Dashboard](https://supabase.com/dashboard/project/guabruucisjqomiqtvbv) pada project **R4pppY's Project** (`guabruucisjqomiqtvbv`).
+   - Masuk ke menu **Authentication** > **Providers** > **Email**.
+   - Matikan opsi **"Confirm email"** (toggle ke posisi OFF / disabled).
+   - Klik **Save**.
+   *(Dengan mematikan konfirmasi email, akun yang baru didaftarkan di halaman `/daftar` dapat langsung login dan masuk ke Dashboard tanpa verifikasi link email).*
+
+2. **Jalankan Migrasi NRP** (agar registrasi & login menggunakan Email atau NRP aktif):
+   - Buka menu **SQL Editor** di Supabase Dashboard.
+   - Salin dan jalankan seluruh isi file `supabase/migrations/20261220_add_nrp_to_profiles.sql` (menambahkan kolom `nrp` unik, memperbarui trigger `handle_new_user`, serta membuat RPC `is_nrp_taken` dan `get_email_by_nrp`).
 
 ---
 

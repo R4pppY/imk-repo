@@ -86,24 +86,24 @@
 
         <!-- Form -->
         <form class="space-y-4" @submit.prevent="handleLogin">
-          <!-- Email Input -->
+          <!-- Email or NRP Input -->
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1.5" for="email">
-              Email
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5" for="identifier">
+              Email atau NRP
             </label>
             <input
-              id="email"
-              v-model="form.email"
-              type="email"
+              id="identifier"
+              v-model="form.identifier"
+              type="text"
               required
-              autocomplete="email"
-              placeholder="nama@email.com"
+              autocomplete="username"
+              placeholder="nama@email.com atau NRP"
               class="w-full px-4 py-3 rounded-xl border text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#087cc1] transition-all min-h-[44px]"
-              :class="errors.email ? 'border-rose-400 bg-rose-50/30' : 'border-slate-200 bg-white'"
-              @input="validateField('email')"
+              :class="errors.identifier ? 'border-rose-400 bg-rose-50/30' : 'border-slate-200 bg-white'"
+              @input="validateField('identifier')"
             />
-            <p v-if="errors.email" class="text-[11px] text-rose-600 mt-1 font-medium">
-              {{ errors.email }}
+            <p v-if="errors.identifier" class="text-[11px] text-rose-600 mt-1 font-medium">
+              {{ errors.identifier }}
             </p>
           </div>
 
@@ -206,12 +206,12 @@ const route = useRoute()
 const authStore = useAuthStore()
 
 const form = reactive({
-  email: '',
+  identifier: '',
   password: ''
 })
 
 const errors = reactive({
-  email: '',
+  identifier: '',
   password: ''
 })
 
@@ -228,14 +228,19 @@ onMounted(() => {
 })
 
 function validateField(field) {
-  if (field === 'email') {
+  if (field === 'identifier') {
+    const value = form.identifier.trim()
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!form.email) {
-      errors.email = 'Email wajib diisi'
-    } else if (!emailRegex.test(form.email)) {
-      errors.email = 'Format email tidak valid (contoh: nama@email.com)'
+    const nrpRegex = /^[a-zA-Z0-9]{5,20}$/
+
+    if (!value) {
+      errors.identifier = 'Email atau NRP wajib diisi'
+    } else if (value.includes('@') && !emailRegex.test(value)) {
+      errors.identifier = 'Format email tidak valid (contoh: nama@email.com)'
+    } else if (!value.includes('@') && !nrpRegex.test(value)) {
+      errors.identifier = 'NRP harus 5-20 karakter huruf/angka tanpa spasi'
     } else {
-      errors.email = ''
+      errors.identifier = ''
     }
   }
 
@@ -251,23 +256,23 @@ function validateField(field) {
 }
 
 async function handleLogin() {
-  validateField('email')
+  validateField('identifier')
   validateField('password')
 
-  if (errors.email || errors.password) return
+  if (errors.identifier || errors.password) return
 
   loading.value = true
   errorMessage.value = ''
   sessionMessage.value = ''
 
   try {
-    await authStore.signIn(form.email, form.password)
+    await authStore.signIn(form.identifier, form.password)
     const redirect = route.query.redirect || '/dashboard'
     router.replace(redirect)
   } catch (err) {
     console.error('Login error:', err)
     if (err.message.includes('Invalid login credentials')) {
-      errorMessage.value = 'Email atau password salah. Silakan periksa kembali.'
+      errorMessage.value = 'Email/NRP atau password salah. Silakan periksa kembali.'
     } else if (err.message.includes('Email not confirmed')) {
       errorMessage.value = 'Email belum dikonfirmasi. Silakan hubungi admin atau daftarkan akun baru.'
     } else {

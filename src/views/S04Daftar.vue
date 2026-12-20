@@ -94,6 +94,27 @@
             </p>
           </div>
 
+          <!-- NRP Input -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1" for="reg-nrp">
+              NRP
+            </label>
+            <input
+              id="reg-nrp"
+              v-model="form.nrp"
+              type="text"
+              required
+              autocomplete="username"
+              placeholder="Contoh: 5025211001"
+              class="w-full px-4 py-2.5 rounded-xl border text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#087cc1] transition-all min-h-[44px]"
+              :class="errors.nrp ? 'border-rose-400 bg-rose-50/30' : 'border-slate-200 bg-white'"
+              @input="validateField('nrp')"
+            />
+            <p v-if="errors.nrp" class="text-[11px] text-rose-600 mt-1 font-medium">
+              {{ errors.nrp }}
+            </p>
+          </div>
+
           <!-- Email Input -->
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1" for="reg-email">
@@ -194,6 +215,7 @@ const authStore = useAuthStore()
 
 const form = reactive({
   name: '',
+  nrp: '',
   email: '',
   password: '',
   confirmPassword: ''
@@ -201,6 +223,7 @@ const form = reactive({
 
 const errors = reactive({
   name: '',
+  nrp: '',
   email: '',
   password: '',
   confirmPassword: ''
@@ -215,6 +238,18 @@ function validateField(field) {
       errors.name = 'Nama lengkap wajib diisi'
     } else {
       errors.name = ''
+    }
+  }
+
+  if (field === 'nrp') {
+    const nrpValue = form.nrp.trim()
+    const nrpRegex = /^[a-zA-Z0-9]{5,20}$/
+    if (!nrpValue) {
+      errors.nrp = 'NRP wajib diisi'
+    } else if (!nrpRegex.test(nrpValue)) {
+      errors.nrp = 'NRP harus 5-20 karakter huruf/angka tanpa spasi'
+    } else {
+      errors.nrp = ''
     }
   }
 
@@ -252,17 +287,18 @@ function validateField(field) {
 
 async function handleRegister() {
   validateField('name')
+  validateField('nrp')
   validateField('email')
   validateField('password')
   validateField('confirmPassword')
 
-  if (errors.name || errors.email || errors.password || errors.confirmPassword) return
+  if (errors.name || errors.nrp || errors.email || errors.password || errors.confirmPassword) return
 
   loading.value = true
   errorMessage.value = ''
 
   try {
-    await authStore.signUp(form.name.trim(), form.email.trim(), form.password)
+    await authStore.signUp(form.name.trim(), form.nrp.trim(), form.email.trim(), form.password)
     router.replace('/dashboard')
   } catch (err) {
     console.error('Registration error:', err)

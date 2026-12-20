@@ -15,6 +15,16 @@ export const useAuthStore = defineStore('auth', () => {
     return profile.value?.name || user.value?.user_metadata?.name || user.value?.email?.split('@')[0] || 'Pengguna'
   })
   const userPoints = computed(() => profile.value?.points || 0)
+  const userNrp = computed(() => profile.value?.nrp || user.value?.user_metadata?.nrp || '')
+
+  function normalizeNrp(value) {
+    return (value || '').trim().toUpperCase()
+  }
+
+  function isMissingRpcError(err, fnName) {
+    if (!err) return false
+    return err.code === 'PGRST202' || (typeof err.message === 'string' && err.message.includes(fnName))
+  }
 
   // Initialize auth state (idempotent so duplicate calls don't stack listeners)
   async function initialize() {
@@ -87,6 +97,7 @@ export const useAuthStore = defineStore('auth', () => {
         const fallback = {
           id: userId,
           name: user.value.user_metadata?.name || user.value.email?.split('@')[0] || 'Mahasiswa',
+          nrp: normalizeNrp(user.value.user_metadata?.nrp) || null,
           email: user.value.email,
           role: 'Mahasiswa',
           points: 0
@@ -101,30 +112,57 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  // Sign up with Name, Email, Password
-  async function signUp(name, email, password) {
+  // Sign up with Name, NRP, Email, Password
+  async function signUp(name, nrp, email, password) {
     loading.value = true
+    const normalizedNrp = normalizeNrp(nrp)
+    const normalizedEmail = (email || '').trim().toLowerCase()
     try {
+      // Check NRP availability first so we fail early before creating auth user
+      const { data: nrpTaken, error: nrpCheckError } = await supabase.rpc('is_nrp_taken', {
+        p_nrp: normalizedNrp
+      })
+
+      if (nrpCheckError && isMissingRpcError(nrpCheckError, 'is_nrp_taken')) {
+        throw new Error('Migrasi database NRP belum dijalankan di Supabase. Silakan jalankan file supabase/migrations/20261220_add_nrp_to_profiles.sql di SQL Editor.')
+      }
+
+      if (nrpTaken) {
+        throw new Error('NRP sudah terdaftar. Silakan gunakan NRP lain atau masuk ke akun Anda.')
+      }
+
       const { data, error } = await supabase.auth.signUp({
-        email,
+        email: normalizedEmail,
         password,
         options: {
-          data: { name }
+          data: { name, nrp: normalizedNrp }
         }
       })
-      if (error) throw error
+      if (error) {
+        if (error.message?.includes('Database error saving new user')) {
+          throw new Error('NRP atau data akun gagal disimpan. Pastikan NRP belum terdaftar dan migrasi database sudah dijalankan.')
+        }
+        throw error
+      }
 
       if (data?.user) {
         user.value = data.user
-        // Insert profile immediately
+        // Insert/sync profile immediately
         const newProfile = {
           id: data.user.id,
           name,
-          email,
+          nrp: normalizedNrp,
+          email: normalizedEmail,
           role: 'Mahasiswa',
           points: 0
         }
-        await supabase.from('profiles').upsert(newProfile)
+        const { error: profileError } = await supabase.from('profiles').upsert(newProfile)
+        if (profileError) {
+          if (profileError.code === '23505') {
+            throw new Error('NRP sudah terdaftar. Silakan gunakan NRP lain atau masuk ke akun Anda.')
+          }
+          console.warn('Gagal menyimpan profil tambahan:', profileError.message)
+        }
         profile.value = newProfile
       }
       return { success: true, user: data.user }
@@ -136,10 +174,33 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  // Sign in with Email, Password
-  async function signIn(email, password) {
+  // Sign in with Email or NRP + Password
+  async function signIn(identifier, password) {
     loading.value = true
+    const trimmed = (identifier || '').trim()
     try {
+      let email = trimmed.toLowerCase()
+
+      if (!trimmed.includes('@')) {
+        const normalizedNrp = normalizeNrp(trimmed)
+        const { data: resolvedEmail, error: rpcError } = await supabase.rpc('get_email_by_nrp', {
+          p_nrp: normalizedNrp
+        })
+
+        if (rpcError) {
+          if (isMissingRpcError(rpcError, 'get_email_by_nrp')) {
+            throw new Error('Fitur login NRP membutuhkan migrasi database di Supabase. Silakan jalankan file supabase/migrations/20261220_add_nrp_to_profiles.sql di SQL Editor.')
+          }
+          throw rpcError
+        }
+
+        if (!resolvedEmail) {
+          throw new Error('Invalid login credentials')
+        }
+
+        email = resolvedEmail
+      }
+
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password
@@ -160,6 +221,41 @@ export const useAuthStore = defineStore('auth', () => {
     } finally {
       loading.value = false
     }
+  }
+
+  // Update NRP for existing account that doesn't have one yet
+  async function updateNrp(nrp) {
+    if (!user.value) throw new Error('Sesi tidak ditemukan. Silakan masuk kembali.')
+    const normalizedNrp = normalizeNrp(nrp)
+
+    const { data: nrpTaken, error: nrpCheckError } = await supabase.rpc('is_nrp_taken', {
+      p_nrp: normalizedNrp
+    })
+
+    if (nrpCheckError && isMissingRpcError(nrpCheckError, 'is_nrp_taken')) {
+      throw new Error('Migrasi database NRP belum dijalankan di Supabase.')
+    }
+    if (nrpTaken && normalizeNrp(profile.value?.nrp) !== normalizedNrp) {
+      throw new Error('NRP sudah digunakan oleh akun lain.')
+    }
+
+    const { error: updateError } = await supabase
+      .from('profiles')
+      .update({ nrp: normalizedNrp, updated_at: new Date().toISOString() })
+      .eq('id', user.value.id)
+
+    if (updateError) {
+      if (updateError.code === '23505') {
+        throw new Error('NRP sudah digunakan oleh akun lain.')
+      }
+      throw updateError
+    }
+
+    await supabase.auth.updateUser({ data: { nrp: normalizedNrp } })
+    if (profile.value) {
+      profile.value = { ...profile.value, nrp: normalizedNrp }
+    }
+    return normalizedNrp
   }
 
   // Sign out
@@ -205,10 +301,12 @@ export const useAuthStore = defineStore('auth', () => {
     isAuthenticated,
     displayName,
     userPoints,
+    userNrp,
     initialize,
     fetchProfile,
     signUp,
     signIn,
+    updateNrp,
     signOut,
     triggerSessionExpired,
     addPoints

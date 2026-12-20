@@ -1,15 +1,26 @@
 <template>
   <aside class="hidden md:flex flex-col w-64 bg-white border-r border-slate-200/90 h-screen sticky top-0 z-30 select-none">
     <!-- Brand Header -->
-    <div class="h-16 flex items-center px-6 border-b border-slate-100 gap-3">
-      <img
-        src="/logo-repo-icon.png"
-        alt="Logo REPO"
-        class="w-9 h-9 rounded-xl object-contain flex-shrink-0"
-      />
-      <div>
-        <span class="font-extrabold text-xl tracking-tight text-slate-900">REPO</span>
-        <span class="block text-[10px] font-semibold tracking-wider text-slate-400 uppercase -mt-1">Learning Platform</span>
+    <div class="h-16 flex items-center justify-between px-5 border-b border-slate-100 gap-2">
+      <router-link to="/dashboard" class="flex items-center gap-2.5 min-w-0">
+        <img
+          src="/logo-repo-icon.png"
+          alt="Logo REPO"
+          class="w-9 h-9 rounded-xl object-contain flex-shrink-0"
+        />
+        <div class="min-w-0">
+          <span class="font-extrabold text-xl tracking-tight text-slate-900">REPO</span>
+          <span class="block text-[9.5px] font-semibold tracking-wider text-slate-400 uppercase -mt-1 truncate">Learning Platform</span>
+        </div>
+      </router-link>
+
+      <div class="flex items-center gap-2.5 flex-shrink-0">
+        <span class="w-px h-6 bg-slate-200"></span>
+        <img
+          src="/logo-iti.png"
+          alt="Logo ITI"
+          class="w-7 h-7 object-contain"
+        />
       </div>
     </div>
 
@@ -59,16 +70,8 @@
       </div>
     </div>
 
-    <!-- Bottom Institutional Logo & User Card -->
-    <div class="p-4 border-t border-slate-100 space-y-2.5">
-      <div class="flex items-center justify-center py-1">
-        <img
-          src="/logo-iti.png"
-          alt="Logo ITI"
-          class="w-9 h-9 object-contain"
-        />
-      </div>
-
+    <!-- Bottom User Card -->
+    <div class="p-4 border-t border-slate-100">
       <router-link
         to="/profil"
         class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors group cursor-pointer"

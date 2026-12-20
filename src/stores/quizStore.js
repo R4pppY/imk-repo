@@ -1,34 +1,84 @@
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { supabase } from '../lib/supabase'
 import { useAuthStore } from './authStore'
 import { useProgressStore } from './progressStore'
 import { quizzes } from '../content/quiz/quizzes'
 
+const LEGACY_ATTEMPTS_KEY = 'repo_quiz_attempts'
+const LEGACY_BADGES_KEY = 'repo_badges'
+
+function getAttemptsKey(userId) {
+  return `${LEGACY_ATTEMPTS_KEY}_${userId}`
+}
+
+function getBadgesKey(userId) {
+  return `${LEGACY_BADGES_KEY}_${userId}`
+}
+
+function clearLegacyLocal() {
+  try {
+    localStorage.removeItem(LEGACY_ATTEMPTS_KEY)
+    localStorage.removeItem(LEGACY_BADGES_KEY)
+  } catch (e) {
+    console.warn('Gagal menghapus cache quiz lama:', e)
+  }
+}
+
 export const useQuizStore = defineStore('quiz', () => {
   const attempts = ref([])
   const badges = ref([])
   const loading = ref(false)
+  const loadedUserId = ref(null)
 
   const authStore = useAuthStore()
   const progressStore = useProgressStore()
 
-  // Local storage fallback
-  function loadLocal() {
-    try {
-      const storedAttempts = localStorage.getItem('repo_quiz_attempts')
-      const storedBadges = localStorage.getItem('repo_badges')
-      if (storedAttempts) attempts.value = JSON.parse(storedAttempts)
-      if (storedBadges) badges.value = JSON.parse(storedBadges)
-    } catch (e) {
-      console.warn('LocalStorage read quiz error:', e)
-    }
+  // Reset in-memory state (used when signing out or switching accounts)
+  function resetState() {
+    attempts.value = []
+    badges.value = []
+    loadedUserId.value = null
   }
 
-  function saveLocal() {
+  // Clear state immediately whenever active user changes
+  watch(
+    () => authStore.user?.id || null,
+    (newUserId, oldUserId) => {
+      if (newUserId !== oldUserId) {
+        resetState()
+      }
+    },
+    { flush: 'sync' }
+  )
+
+  // Local storage fallback scoped to active user
+  function loadLocal(userId = authStore.user?.id) {
+    clearLegacyLocal()
+    if (!userId) {
+      resetState()
+      return
+    }
     try {
-      localStorage.setItem('repo_quiz_attempts', JSON.stringify(attempts.value))
-      localStorage.setItem('repo_badges', JSON.stringify(badges.value))
+      const storedAttempts = localStorage.getItem(getAttemptsKey(userId))
+      const storedBadges = localStorage.getItem(getBadgesKey(userId))
+      const parsedAttempts = storedAttempts ? JSON.parse(storedAttempts) : []
+      const parsedBadges = storedBadges ? JSON.parse(storedBadges) : []
+      attempts.value = Array.isArray(parsedAttempts) ? parsedAttempts : []
+      badges.value = Array.isArray(parsedBadges) ? parsedBadges : []
+    } catch (e) {
+      console.warn('LocalStorage read quiz error:', e)
+      attempts.value = []
+      badges.value = []
+    }
+    loadedUserId.value = userId
+  }
+
+  function saveLocal(userId = authStore.user?.id) {
+    if (!userId) return
+    try {
+      localStorage.setItem(getAttemptsKey(userId), JSON.stringify(attempts.value))
+      localStorage.setItem(getBadgesKey(userId), JSON.stringify(badges.value))
     } catch (e) {
       console.warn('LocalStorage save quiz error:', e)
     }
@@ -36,23 +86,30 @@ export const useQuizStore = defineStore('quiz', () => {
 
   // Fetch from Supabase
   async function fetchQuizData() {
-    loadLocal()
-    if (!authStore.user) return
+    const userId = authStore.user?.id
+    if (!userId) {
+      clearLegacyLocal()
+      resetState()
+      return
+    }
+
+    loadLocal(userId)
 
     loading.value = true
     try {
       const [attemptsRes, badgesRes] = await Promise.all([
-        supabase.from('quiz_attempts').select('*').eq('user_id', authStore.user.id).order('completed_at', { ascending: false }),
-        supabase.from('badges').select('*').eq('user_id', authStore.user.id)
+        supabase.from('quiz_attempts').select('*').eq('user_id', userId).order('completed_at', { ascending: false }),
+        supabase.from('badges').select('*').eq('user_id', userId)
       ])
 
-      if (attemptsRes.data) {
-        attempts.value = attemptsRes.data
-      }
-      if (badgesRes.data) {
-        badges.value = badgesRes.data
-      }
-      saveLocal()
+      if (attemptsRes.error) throw attemptsRes.error
+      if (badgesRes.error) throw badgesRes.error
+      if (authStore.user?.id !== userId) return
+
+      attempts.value = attemptsRes.data || []
+      badges.value = badgesRes.data || []
+      loadedUserId.value = userId
+      saveLocal(userId)
     } catch (err) {
       console.warn('Menggunakan data quiz offline:', err.message)
     } finally {
@@ -74,10 +131,15 @@ export const useQuizStore = defineStore('quiz', () => {
 
   // Submit a quiz attempt
   async function submitAttempt({ chapterId, score, totalQuestions, correctAnswers, answers }) {
+    const userId = authStore.user?.id
+    if (userId && loadedUserId.value !== userId) {
+      loadLocal(userId)
+    }
+
     const now = new Date().toISOString()
     const attempt = {
       id: crypto.randomUUID ? crypto.randomUUID() : 'att_' + Date.now(),
-      user_id: authStore.user?.id || 'local_user',
+      user_id: userId || 'local_user',
       chapter_id: parseInt(chapterId, 10),
       score,
       total_questions: totalQuestions,
@@ -88,7 +150,7 @@ export const useQuizStore = defineStore('quiz', () => {
 
     // Add or replace latest
     attempts.value = [attempt, ...attempts.value.filter(a => parseInt(a.chapter_id, 10) !== parseInt(chapterId, 10))]
-    saveLocal()
+    saveLocal(userId)
 
     // Award badges logic
     const newBadges = []
@@ -125,10 +187,10 @@ export const useQuizStore = defineStore('quiz', () => {
     }
 
     // Save to cloud if logged in
-    if (authStore.user) {
+    if (userId) {
       try {
         await supabase.from('quiz_attempts').insert({
-          user_id: authStore.user.id,
+          user_id: userId,
           chapter_id: parseInt(chapterId, 10),
           score,
           total_questions: totalQuestions,
@@ -139,7 +201,7 @@ export const useQuizStore = defineStore('quiz', () => {
 
         for (const b of newBadges) {
           await supabase.from('badges').insert({
-            user_id: authStore.user.id,
+            user_id: userId,
             badge_key: b.badge_key,
             title: b.title,
             description: b.description,
@@ -152,10 +214,10 @@ export const useQuizStore = defineStore('quiz', () => {
       }
     }
 
-    // Add new badges to state
-    if (newBadges.length > 0) {
+    // Add new badges to state only if same user is still active
+    if (newBadges.length > 0 && authStore.user?.id === userId) {
       badges.value = [...badges.value, ...newBadges]
-      saveLocal()
+      saveLocal(userId)
     }
 
     return {
@@ -174,6 +236,7 @@ export const useQuizStore = defineStore('quiz', () => {
     badges,
     loading,
     completedQuizzesCount,
+    resetState,
     loadLocal,
     fetchQuizData,
     isQuizUnlocked,

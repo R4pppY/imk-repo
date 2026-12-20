@@ -1,14 +1,35 @@
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { supabase } from '../lib/supabase'
 import { useAuthStore } from './authStore'
 import { chapters } from '../content/chapters'
+
+const LEGACY_PROGRESS_KEY = 'repo_chapter_progress'
+const LEGACY_LAST_READ_KEY = 'repo_last_read_chapter'
+
+function getProgressKey(userId) {
+  return `${LEGACY_PROGRESS_KEY}_${userId}`
+}
+
+function getLastReadKey(userId) {
+  return `${LEGACY_LAST_READ_KEY}_${userId}`
+}
+
+function clearLegacyLocal() {
+  try {
+    localStorage.removeItem(LEGACY_PROGRESS_KEY)
+    localStorage.removeItem(LEGACY_LAST_READ_KEY)
+  } catch (e) {
+    console.warn('Gagal menghapus cache progres lama:', e)
+  }
+}
 
 export const useProgressStore = defineStore('progress', () => {
   // map chapterId -> { status: 'not_started'|'in_progress'|'completed', last_read_at, completed_at }
   const progressMap = ref({})
   const loading = ref(false)
   const lastReadChapterId = ref(1)
+  const loadedUserId = ref(null)
 
   const authStore = useAuthStore()
 
@@ -26,29 +47,53 @@ export const useProgressStore = defineStore('progress', () => {
     return map
   }
 
-  // Load from LocalStorage as fallback / offline
-  function loadLocal() {
+  // Reset in-memory state (used when signing out or switching accounts)
+  function resetState() {
+    progressMap.value = initDefaults()
+    lastReadChapterId.value = 1
+    loadedUserId.value = null
+  }
+
+  // Clear state immediately whenever active user changes
+  watch(
+    () => authStore.user?.id || null,
+    (newUserId, oldUserId) => {
+      if (newUserId !== oldUserId) {
+        resetState()
+      }
+    },
+    { flush: 'sync' }
+  )
+
+  // Load from LocalStorage scoped to active user as fallback / offline
+  function loadLocal(userId = authStore.user?.id) {
+    clearLegacyLocal()
+    if (!userId) {
+      resetState()
+      return
+    }
     try {
-      const stored = localStorage.getItem('repo_chapter_progress')
-      const storedLast = localStorage.getItem('repo_last_read_chapter')
+      const stored = localStorage.getItem(getProgressKey(userId))
+      const storedLast = localStorage.getItem(getLastReadKey(userId))
       if (stored) {
         progressMap.value = { ...initDefaults(), ...JSON.parse(stored) }
       } else {
         progressMap.value = initDefaults()
       }
-      if (storedLast) {
-        lastReadChapterId.value = parseInt(storedLast, 10) || 1
-      }
+      lastReadChapterId.value = storedLast ? (parseInt(storedLast, 10) || 1) : 1
     } catch {
       progressMap.value = initDefaults()
+      lastReadChapterId.value = 1
     }
+    loadedUserId.value = userId
   }
 
-  // Save to LocalStorage
-  function saveLocal() {
+  // Save to LocalStorage scoped to active user
+  function saveLocal(userId = authStore.user?.id) {
+    if (!userId) return
     try {
-      localStorage.setItem('repo_chapter_progress', JSON.stringify(progressMap.value))
-      localStorage.setItem('repo_last_read_chapter', lastReadChapterId.value.toString())
+      localStorage.setItem(getProgressKey(userId), JSON.stringify(progressMap.value))
+      localStorage.setItem(getLastReadKey(userId), lastReadChapterId.value.toString())
     } catch (e) {
       console.warn('LocalStorage save failed:', e)
     }
@@ -56,25 +101,32 @@ export const useProgressStore = defineStore('progress', () => {
 
   // Fetch progress from Supabase
   async function fetchProgress() {
-    loadLocal()
-    if (!authStore.user) return
+    const userId = authStore.user?.id
+    if (!userId) {
+      clearLegacyLocal()
+      resetState()
+      return
+    }
+
+    loadLocal(userId)
 
     loading.value = true
     try {
       const { data, error } = await supabase
         .from('chapter_progress')
         .select('*')
-        .eq('user_id', authStore.user.id)
+        .eq('user_id', userId)
 
       if (error) throw error
+      if (authStore.user?.id !== userId) return
+
+      const fresh = initDefaults()
+      let latestReadTime = 0
+      let latestChapter = 1
 
       if (data && data.length > 0) {
-        const merged = { ...progressMap.value }
-        let latestReadTime = 0
-        let latestChapter = 1
-
         data.forEach(item => {
-          merged[item.chapter_id] = {
+          fresh[item.chapter_id] = {
             chapter_id: item.chapter_id,
             status: item.status,
             last_read_at: item.last_read_at,
@@ -88,10 +140,12 @@ export const useProgressStore = defineStore('progress', () => {
             }
           }
         })
-        progressMap.value = merged
-        lastReadChapterId.value = latestChapter
-        saveLocal()
       }
+
+      progressMap.value = fresh
+      lastReadChapterId.value = latestChapter
+      loadedUserId.value = userId
+      saveLocal(userId)
     } catch (err) {
       console.warn('Menggunakan cache progres offline:', err.message)
     } finally {
@@ -101,6 +155,11 @@ export const useProgressStore = defineStore('progress', () => {
 
   // Mark chapter as in_progress when opened
   async function markAsReading(chapterId) {
+    const userId = authStore.user?.id
+    if (userId && loadedUserId.value !== userId) {
+      loadLocal(userId)
+    }
+
     chapterId = parseInt(chapterId, 10)
     lastReadChapterId.value = chapterId
     const current = progressMap.value[chapterId] || { status: 'not_started' }
@@ -115,12 +174,12 @@ export const useProgressStore = defineStore('progress', () => {
       status: newStatus,
       last_read_at: now
     }
-    saveLocal()
+    saveLocal(userId)
 
-    if (authStore.user) {
+    if (userId) {
       try {
         await supabase.from('chapter_progress').upsert({
-          user_id: authStore.user.id,
+          user_id: userId,
           chapter_id: chapterId,
           status: newStatus,
           last_read_at: now
@@ -133,6 +192,11 @@ export const useProgressStore = defineStore('progress', () => {
 
   // Mark chapter as completed
   async function markAsCompleted(chapterId) {
+    const userId = authStore.user?.id
+    if (userId && loadedUserId.value !== userId) {
+      loadLocal(userId)
+    }
+
     chapterId = parseInt(chapterId, 10)
     const now = new Date().toISOString()
     const current = progressMap.value[chapterId] || {}
@@ -144,12 +208,12 @@ export const useProgressStore = defineStore('progress', () => {
       last_read_at: now,
       completed_at: now
     }
-    saveLocal()
+    saveLocal(userId)
 
-    if (authStore.user) {
+    if (userId) {
       try {
         await supabase.from('chapter_progress').upsert({
-          user_id: authStore.user.id,
+          user_id: userId,
           chapter_id: chapterId,
           status: 'completed',
           last_read_at: now,
@@ -199,6 +263,7 @@ export const useProgressStore = defineStore('progress', () => {
     inProgressCount,
     overallProgressPercentage,
     lastReadChapter,
+    resetState,
     fetchProgress,
     markAsReading,
     markAsCompleted,

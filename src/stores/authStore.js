@@ -7,6 +7,8 @@ export const useAuthStore = defineStore('auth', () => {
   const profile = ref(null)
   const loading = ref(true)
   const sessionExpiredMessage = ref('')
+  let initialized = false
+  let initPromise = null
 
   const isAuthenticated = computed(() => !!user.value)
   const displayName = computed(() => {
@@ -14,44 +16,56 @@ export const useAuthStore = defineStore('auth', () => {
   })
   const userPoints = computed(() => profile.value?.points || 0)
 
-  // Initialize auth state
+  // Initialize auth state (idempotent so duplicate calls don't stack listeners)
   async function initialize() {
-    loading.value = true
-    try {
-      const { data: { session }, error } = await supabase.auth.getSession()
-      if (error) throw error
+    if (initialized) return
+    if (initPromise) return initPromise
 
-      if (session?.user) {
-        user.value = session.user
-        await fetchProfile(session.user.id)
-      } else {
-        user.value = null
-        profile.value = null
-      }
-    } catch (err) {
-      console.error('Error initializing auth:', err)
-      user.value = null
-      profile.value = null
-    } finally {
-      loading.value = false
-    }
+    initPromise = (async () => {
+      loading.value = true
+      try {
+        const { data: { session }, error } = await supabase.auth.getSession()
+        if (error) throw error
 
-    // Subscribe to auth state changes
-    supabase.auth.onAuthStateChange(async (event, session) => {
-      if (event === 'SIGNED_IN' && session?.user) {
-        user.value = session.user
-        sessionExpiredMessage.value = ''
-        await fetchProfile(session.user.id)
-      } else if (event === 'SIGNED_OUT') {
+        if (session?.user) {
+          user.value = session.user
+          await fetchProfile(session.user.id)
+        } else {
+          user.value = null
+          profile.value = null
+        }
+      } catch (err) {
+        console.error('Error initializing auth:', err)
         user.value = null
         profile.value = null
-      } else if (event === 'TOKEN_REFRESHED' && session?.user) {
-        user.value = session.user
-      } else if (event === 'USER_DELETED') {
-        user.value = null
-        profile.value = null
+      } finally {
+        loading.value = false
+        initialized = true
       }
-    })
+
+      // Subscribe to auth state changes once
+      supabase.auth.onAuthStateChange(async (event, session) => {
+        if (event === 'SIGNED_IN' && session?.user) {
+          const previousUserId = user.value?.id
+          if (previousUserId && previousUserId !== session.user.id) {
+            profile.value = null
+          }
+          user.value = session.user
+          sessionExpiredMessage.value = ''
+          await fetchProfile(session.user.id)
+        } else if (event === 'SIGNED_OUT') {
+          user.value = null
+          profile.value = null
+        } else if (event === 'TOKEN_REFRESHED' && session?.user) {
+          user.value = session.user
+        } else if (event === 'USER_DELETED') {
+          user.value = null
+          profile.value = null
+        }
+      })
+    })()
+
+    return initPromise
   }
 
   // Fetch user profile from public.profiles
@@ -133,6 +147,9 @@ export const useAuthStore = defineStore('auth', () => {
       if (error) throw error
 
       if (data?.user) {
+        if (user.value?.id !== data.user.id) {
+          profile.value = null
+        }
         user.value = data.user
         await fetchProfile(data.user.id)
       }

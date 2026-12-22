@@ -175,13 +175,13 @@ export const useQuizStore = defineStore('quiz', () => {
       })
     }
 
-    // Badge 3: Juara Arsitektur (semua 5 quiz diselesaikan)
+    // Badge 3: Juara Arsitektur (semua quiz bab diselesaikan)
     const completedQuizCount = new Set(attempts.value.map(a => a.chapter_id)).size
-    if (completedQuizCount >= 5 && !badges.value.some(b => b.badge_key === 'juara_repo')) {
+    if (completedQuizCount >= quizzes.length && !badges.value.some(b => b.badge_key === 'juara_repo')) {
       newBadges.push({
         badge_key: 'juara_repo',
         title: 'Juara Arsitektur',
-        description: 'Menuntaskan seluruh 5 bab quiz evaluasi materi.',
+        description: `Menuntaskan seluruh ${quizzes.length} bab quiz evaluasi materi.`,
         points: 150
       })
     }

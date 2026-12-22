@@ -1,6 +1,6 @@
 <template>
   <AppLayout
-    :pageTitle="`Bab 0${chapter?.id || ''}: ${chapter?.title || 'Baca Materi'}`"
+    :pageTitle="`Bab ${String(chapter?.id || '').padStart(2, '0')}: ${chapter?.title || 'Baca Materi'}`"
     pageSubtitle="Detail dan pembahasan materi pembelajaran"
     backRoute="/materi"
   >
@@ -42,7 +42,7 @@
         <div class="relative z-10">
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <span class="px-2.5 py-1 rounded-md bg-sky-50 text-[#087cc1] text-xs font-bold uppercase tracking-wider border border-sky-100">
-              BAB 0{{ chapter.id }}
+              BAB {{ String(chapter.id).padStart(2, '0') }}
             </span>
             <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold flex items-center gap-1">
               <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -224,13 +224,23 @@ import m2 from '../content/materi/bab-2.md?raw'
 import m3 from '../content/materi/bab-3.md?raw'
 import m4 from '../content/materi/bab-4.md?raw'
 import m5 from '../content/materi/bab-5.md?raw'
+import m6 from '../content/materi/bab-6.md?raw'
+import m7 from '../content/materi/bab-7.md?raw'
+import m8 from '../content/materi/bab-8.md?raw'
+import m9 from '../content/materi/bab-9.md?raw'
+import m10 from '../content/materi/bab-10.md?raw'
 
 const markdownFiles = {
   1: m1,
   2: m2,
   3: m3,
   4: m4,
-  5: m5
+  5: m5,
+  6: m6,
+  7: m7,
+  8: m8,
+  9: m9,
+  10: m10
 }
 
 const route = useRoute()

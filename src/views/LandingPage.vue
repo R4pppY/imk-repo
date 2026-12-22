@@ -536,7 +536,7 @@
               Struktur Materi
             </span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
-              5 Bab Materi Inti yang Bebas Diakses
+              {{ chapters.length }} Bab Materi Inti yang Bebas Diakses
             </h2>
             <p class="text-sm sm:text-base text-slate-500 leading-relaxed">
               Setiap bab dilengkapi estimasi waktu baca, penanda progres otomatis, serta quiz evaluasi yang terbuka setelah materi ditandai selesai.
@@ -552,7 +552,7 @@
               <div>
                 <div class="flex items-center justify-between mb-3">
                   <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-sky-50 text-[#087cc1] font-mono font-bold text-xs border border-sky-100">
-                    BAB 0{{ chapter.id }}
+                    BAB {{ String(chapter.id).padStart(2, '0') }}
                   </span>
                   <span class="text-xs font-medium text-slate-400">
                     ± {{ chapter.estimatedMinutes }} menit
@@ -583,7 +583,7 @@
                 <span class="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-sky-200 font-mono font-bold text-xs">
                   EVALUASI
                 </span>
-                <h3 class="text-lg font-extrabold">50 Soal Quiz &amp; Badge Prestasi</h3>
+                <h3 class="text-lg font-extrabold">100 Soal Quiz &amp; Badge Prestasi</h3>
                 <p class="text-xs sm:text-sm text-sky-100/90 leading-relaxed">
                   Tersedia 10 soal pilihan ganda pada tiap bab dengan timer, pembahasan lengkap, skor langsung, poin, serta koleksi badge.
                 </p>
@@ -718,16 +718,16 @@ const navLinks = [
 ]
 
 const heroStats = [
-  { value: '05', label: 'Bab Materi' },
+  { value: String(chapters.length).padStart(2, '0'), label: 'Bab Materi' },
   { value: '02', label: 'Simulasi Aktif' },
-  { value: '50', label: 'Soal Quiz' },
+  { value: String(chapters.length * 10), label: 'Soal Quiz' },
   { value: 'PWA', label: 'Siap Offline' }
 ]
 
 const pillars = [
   {
     title: 'Materi Ringkas & Terarah',
-    description: 'Pembahasan disusun dalam 5 bab terstruktur lengkap dengan pokok bahasan, contoh kasus, dan penanda status selesai.'
+    description: `Pembahasan disusun dalam ${chapters.length} bab terstruktur lengkap dengan pokok bahasan, contoh kasus, dan penanda status selesai.`
   },
   {
     title: 'Simulasi Interaktif',
@@ -742,8 +742,8 @@ const pillars = [
 const features = [
   {
     icon: 'book',
-    title: '5 Bab Materi Terstruktur',
-    description: 'Mulai dari sejarah komputer, arsitektur CPU, sistem memori, operasi ALU, hingga pipeline & pemrosesan paralel.',
+    title: `${chapters.length} Bab Materi Terstruktur`,
+    description: 'Mulai dari sejarah komputer, arsitektur CPU, memori, ALU, set instruksi, I/O & DMA, bus sistem, CISC/RISC, hingga pipeline & multiprosesor.',
     tags: ['Format Markdown', 'Progres Otomatis', 'Tandai Selesai']
   },
   {
@@ -762,7 +762,7 @@ const features = [
     icon: 'quiz',
     title: 'Quiz & Evaluasi per Bab',
     description: 'Timer hitung mundur, navigasi nomor soal, konfirmasi kirim, auto-submit saat waktu habis, serta pembahasan tiap soal.',
-    tags: ['50 Soal', 'Pembahasan', 'Poin & Badge']
+    tags: [`${chapters.length * 10} Soal`, 'Pembahasan', 'Poin & Badge']
   },
   {
     icon: 'user',

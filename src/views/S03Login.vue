@@ -37,7 +37,7 @@
           <div class="space-y-2.5 text-xs text-white">
             <div class="flex items-center gap-2.5">
               <span class="w-4 h-4 rounded-full bg-sky-400 text-[#102b50] flex items-center justify-center font-bold text-[10px]">✓</span>
-              <span>5 Bab materi terstruktur</span>
+              <span>10 Bab materi terstruktur</span>
             </div>
             <div class="flex items-center gap-2.5">
               <span class="w-4 h-4 rounded-full bg-sky-400 text-[#102b50] flex items-center justify-center font-bold text-[10px]">✓</span>

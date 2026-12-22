@@ -81,9 +81,9 @@
               <div class="flex items-start justify-between">
                 <div>
                   <p class="text-3xl font-extrabold text-[#087cc1] tracking-tight group-hover:scale-105 transition-transform origin-left">
-                    0{{ progressStore.completedCount }}
+                    {{ String(progressStore.completedCount).padStart(2, '0') }}
                   </p>
-                  <p class="text-xs text-slate-400 font-medium mt-0.5">dari 05 materi selesai</p>
+                  <p class="text-xs text-slate-400 font-medium mt-0.5">dari {{ String(totalChapters).padStart(2, '0') }} materi selesai</p>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-sky-50 text-[#087cc1] flex items-center justify-center">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -127,7 +127,7 @@
               <div class="flex items-start justify-between">
                 <div>
                   <p class="text-3xl font-extrabold text-[#087cc1] tracking-tight group-hover:scale-105 transition-transform origin-left">
-                    0{{ quizStore.completedQuizzesCount }}
+                    {{ String(quizStore.completedQuizzesCount).padStart(2, '0') }}
                   </p>
                   <p class="text-xs text-slate-400 font-medium mt-0.5">quiz telah dievaluasi</p>
                 </div>
@@ -180,7 +180,7 @@
                   <svg v-if="progressStore.getChapterStatus(chapter.id) === 'completed'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
                   </svg>
-                  <span v-else>0{{ chapter.id }}</span>
+                  <span v-else>{{ String(chapter.id).padStart(2, '0') }}</span>
                 </div>
 
                 <div class="min-w-0">

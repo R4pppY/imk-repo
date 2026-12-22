@@ -107,7 +107,7 @@
           </div>
         </div>
         <ul class="space-y-2 list-disc list-inside">
-          <li><strong>Materi:</strong> Terdapat 5 bab materi yang dapat dibuka bebas. Tandai selesai untuk mencatat progres belajar.</li>
+          <li><strong>Materi:</strong> Terdapat 10 bab materi yang dapat dibuka bebas. Tandai selesai untuk mencatat progres belajar.</li>
           <li><strong>Simulasi:</strong> Lakukan eksplorasi interaktif pada Konversi Biner 8-bit dan Gerbang Logika digital.</li>
           <li><strong>Quiz:</strong> Quiz tiap bab akan terbuka setelah bab materi tersebut selesai dipelajari.</li>
           <li><strong>Offline PWA:</strong> Materi yang telah dibuka akan disimpan dalam cache lokal sehingga tetap bisa dibaca tanpa koneksi internet.</li>

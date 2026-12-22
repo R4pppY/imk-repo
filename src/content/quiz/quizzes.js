@@ -642,5 +642,645 @@ export const quizzes = [
         explanation: "Pipelining mempercepat jumlah instruksi selesai per satuan waktu (throughput), bukan memperpendek total waktu satu instruksi tunggal (latensi)."
       }
     ]
+  },
+  {
+    chapterId: 6,
+    title: "Quiz Bab 6: Set Instruksi dan Proses Kerja CPU",
+    description: "Uji pemahaman mengenai opcode, kategori instruksi, mode pengalamatan, format alamat, dan mekanisme interupsi CPU.",
+    timeLimitMinutes: 10,
+    questions: [
+      {
+        id: 51,
+        question: "Apa fungsi opcode?",
+        options: [
+          "Menentukan operasi yang dijalankan",
+          "Mengukur kecepatan bus",
+          "Menyimpan seluruh program",
+          "Menentukan kapasitas RAM"
+        ],
+        correctAnswer: 0,
+        explanation: "Opcode menentukan operasi yang harus dijalankan CPU."
+      },
+      {
+        id: 52,
+        question: "Manakah instruksi transfer data?",
+        options: [
+          "MOV",
+          "ADD",
+          "IN",
+          "JMP"
+        ],
+        correctAnswer: 0,
+        explanation: "MOV memindahkan data antarlokasi."
+      },
+      {
+        id: 53,
+        question: "Pada mode immediate, operand diperoleh dari mana?",
+        options: [
+          "Alamat memori tidak langsung",
+          "Stack saja",
+          "Field instruksi",
+          "Sel memori yang ditunjuk register"
+        ],
+        correctAnswer: 2,
+        explanation: "Immediate menyertakan nilai operand langsung dalam field instruksi."
+      },
+      {
+        id: 54,
+        question: "Berapa akses memori ekstra pada mode indirect menurut modul?",
+        options: [
+          "1",
+          "3",
+          "0",
+          "2"
+        ],
+        correctAnswer: 3,
+        explanation: "Mode indirect memerlukan dua akses memori ekstra menurut modul."
+      },
+      {
+        id: 55,
+        question: "Mode yang menggunakan EA = A + (R) adalah?",
+        options: [
+          "Direct",
+          "Register",
+          "Displacement/Indexed",
+          "Immediate"
+        ],
+        correctAnswer: 2,
+        explanation: "Displacement/Indexed menghitung alamat efektif dari offset dan isi register."
+      },
+      {
+        id: 56,
+        question: "Mode register indirect menyimpan apa di register?",
+        options: [
+          "Hasil akhir saja",
+          "Instruksi berikutnya",
+          "Alamat memori operand",
+          "Selalu opcode"
+        ],
+        correctAnswer: 2,
+        explanation: "Register indirect menyimpan alamat memori operand dalam register."
+      },
+      {
+        id: 57,
+        question: "Instruksi ADD A, B, C dalam format tiga alamat berarti?",
+        options: [
+          "B = A - C",
+          "C = A + B",
+          "A = B + C",
+          "A = A + B"
+        ],
+        correctAnswer: 2,
+        explanation: "Format tiga alamat ADD A, B, C berarti A = B + C."
+      },
+      {
+        id: 58,
+        question: "Format satu alamat menggunakan register implisit apa?",
+        options: [
+          "Accumulator",
+          "Memory Address Register",
+          "Program Counter",
+          "Instruction Register"
+        ],
+        correctAnswer: 0,
+        explanation: "Format satu alamat menggunakan accumulator secara implisit."
+      },
+      {
+        id: 59,
+        question: "Saat interupsi, ke mana konteks CPU disimpan?",
+        options: [
+          "Bus alamat",
+          "Stack",
+          "Opcode",
+          "Cache saja"
+        ],
+        correctAnswer: 1,
+        explanation: "Konteks CPU disimpan ke stack saat interupsi."
+      },
+      {
+        id: 60,
+        question: "Setelah ISR selesai, CPU melakukan apa?",
+        options: [
+          "Mengulang booting",
+          "Mengubah semua instruksi",
+          "Memulihkan konteks agar program utama berlanjut",
+          "Menghapus semua data"
+        ],
+        correctAnswer: 2,
+        explanation: "Setelah ISR, konteks dipulihkan agar program utama dapat berlanjut."
+      }
+    ]
+  },
+  {
+    chapterId: 7,
+    title: "Quiz Bab 7: Input/Output dan Direct Memory Access",
+    description: "Evaluasi pemahaman tentang fungsi modul I/O, Programmed/Interrupt-Driven/DMA, pemetaan I/O, dan IOP.",
+    timeLimitMinutes: 10,
+    questions: [
+      {
+        id: 61,
+        question: "Mengapa periferal memerlukan modul I/O?",
+        options: [
+          "RAM tidak dapat menyimpan data",
+          "Perbedaan kecepatan, format data, dan mekanisme kontrol",
+          "CPU tidak memiliki bus",
+          "Semua periferal sama cepat"
+        ],
+        correctAnswer: 1,
+        explanation: "Modul I/O menjembatani perbedaan kecepatan, format, dan kontrol periferal."
+      },
+      {
+        id: 62,
+        question: "Apa kelemahan programmed I/O?",
+        options: [
+          "Selalu memerlukan DMA",
+          "Tidak dapat memeriksa status",
+          "Tidak menggunakan CPU",
+          "CPU membuang waktu untuk polling"
+        ],
+        correctAnswer: 3,
+        explanation: "Programmed I/O memakai polling yang membuang waktu CPU."
+      },
+      {
+        id: 63,
+        question: "Pada interrupt-driven I/O, perangkat memberi tahu CPU melalui apa?",
+        options: [
+          "Perubahan alamat RAM",
+          "Polling terus-menerus",
+          "Sinyal interrupt",
+          "Penghapusan register"
+        ],
+        correctAnswer: 2,
+        explanation: "Perangkat memberi tahu CPU dengan sinyal interrupt saat siap."
+      },
+      {
+        id: 64,
+        question: "Apa peran DMA?",
+        options: [
+          "Menyimpan seluruh program",
+          "Memindahkan blok data langsung antara I/O dan RAM",
+          "Mengganti ALU",
+          "Mendekode semua instruksi"
+        ],
+        correctAnswer: 1,
+        explanation: "DMA memindahkan blok data langsung antara I/O dan RAM."
+      },
+      {
+        id: 65,
+        question: "Kapan CPU terlibat pada transfer DMA?",
+        options: [
+          "Saat setup dan selesai",
+          "Pada setiap bit data",
+          "Hanya saat boot",
+          "Tidak pernah"
+        ],
+        correctAnswer: 0,
+        explanation: "CPU menyiapkan transfer DMA dan menangani pemberitahuan saat selesai."
+      },
+      {
+        id: 66,
+        question: "Apa yang dimaksud cycle stealing?",
+        options: [
+          "I/O menghentikan clock permanen",
+          "CPU menghapus cache",
+          "DMA mengganti instruksi",
+          "DMA meminjam siklus bus untuk transfer"
+        ],
+        correctAnswer: 3,
+        explanation: "Cycle stealing berarti DMA meminjam siklus bus untuk transfer."
+      },
+      {
+        id: 67,
+        question: "Apa ciri memory-mapped I/O?",
+        options: [
+          "Register I/O berbagi ruang alamat dengan RAM",
+          "Tidak menggunakan alamat",
+          "Memiliki ruang alamat terpisah",
+          "Selalu memakai instruksi IN/OUT"
+        ],
+        correctAnswer: 0,
+        explanation: "Memory-mapped I/O memakai ruang alamat yang sama dengan RAM."
+      },
+      {
+        id: 68,
+        question: "Isolated I/O menggunakan instruksi khusus apa?",
+        options: [
+          "ADD/SUB",
+          "IN/OUT",
+          "JMP/CALL",
+          "PUSH/POP"
+        ],
+        correctAnswer: 1,
+        explanation: "Isolated I/O menggunakan instruksi IN dan OUT."
+      },
+      {
+        id: 69,
+        question: "Selector Channel menangani apa?",
+        options: [
+          "Semua perangkat tanpa kontrol",
+          "Banyak perangkat lambat sekaligus",
+          "Hanya register CPU",
+          "Satu perangkat berkecepatan tinggi pada satu waktu"
+        ],
+        correctAnswer: 3,
+        explanation: "Selector Channel melayani satu perangkat berkecepatan tinggi pada satu waktu."
+      },
+      {
+        id: 70,
+        question: "Apa ciri I/O Processor (IOP)?",
+        options: [
+          "Sama dengan register PC",
+          "Memiliki prosesor dan memori lokal untuk aktivitas I/O",
+          "Hanya berupa kabel pasif",
+          "Tidak dapat mengatur I/O"
+        ],
+        correctAnswer: 1,
+        explanation: "IOP memiliki prosesor dan memori lokal untuk mengatur I/O."
+      }
+    ]
+  },
+  {
+    chapterId: 8,
+    title: "Quiz Bab 8: Struktur Interkoneksi Komputer",
+    description: "Uji pengetahuan tentang Data/Address/Control Bus, bandwidth bus, arbitrase, timing, dan PCIe.",
+    timeLimitMinutes: 10,
+    questions: [
+      {
+        id: 71,
+        question: "Bus yang membawa data atau instruksi dua arah adalah?",
+        options: [
+          "Clock saja",
+          "Address bus",
+          "Control bus",
+          "Data bus"
+        ],
+        correctAnswer: 3,
+        explanation: "Data bus membawa data atau instruksi dua arah."
+      },
+      {
+        id: 72,
+        question: "Bus yang menentukan lokasi memori atau port I/O adalah?",
+        options: [
+          "Control bus",
+          "Address bus",
+          "Cache bus",
+          "Data bus"
+        ],
+        correctAnswer: 1,
+        explanation: "Address bus menentukan lokasi memori atau port I/O."
+      },
+      {
+        id: 73,
+        question: "Sinyal Memory Read dan Memory Write dibawa oleh?",
+        options: [
+          "Control bus",
+          "Data bus",
+          "RAM",
+          "Address bus"
+        ],
+        correctAnswer: 0,
+        explanation: "Control bus membawa sinyal perintah seperti Memory Read dan Write."
+      },
+      {
+        id: 74,
+        question: "Berapa bandwidth bus 64-bit pada 100 MHz dengan satu transfer per siklus?",
+        options: [
+          "100 MB/detik",
+          "6400 MB/detik",
+          "8 MB/detik",
+          "800 MB/detik"
+        ],
+        correctAnswer: 3,
+        explanation: "64 bit = 8 byte; 8 × 100 juta = 800 MB/detik."
+      },
+      {
+        id: 75,
+        question: "Apa tujuan bus arbitration?",
+        options: [
+          "Menghapus seluruh data bus",
+          "Mengatur agar satu perangkat mengendalikan bus pada satu waktu",
+          "Meningkatkan kapasitas RAM",
+          "Mengubah data menjadi alamat"
+        ],
+        correctAnswer: 1,
+        explanation: "Arbitrase memastikan hanya satu perangkat mengendalikan bus pada satu waktu."
+      },
+      {
+        id: 76,
+        question: "Pada arbitrase centralized, siapa yang mengatur akses?",
+        options: [
+          "Satu chip arbiter",
+          "Hanya RAM",
+          "Setiap perangkat tanpa pengaturan",
+          "Hanya cache"
+        ],
+        correctAnswer: 0,
+        explanation: "Arbitrase terpusat menggunakan satu chip arbiter."
+      },
+      {
+        id: 77,
+        question: "Synchronous timing menggunakan apa?",
+        options: [
+          "Request–Acknowledge saja",
+          "Tidak ada pewaktuan",
+          "Pulsa clock bersama",
+          "Alamat acak"
+        ],
+        correctAnswer: 2,
+        explanation: "Synchronous timing mengikuti pulsa clock bersama."
+      },
+      {
+        id: 78,
+        question: "Asynchronous timing menggunakan mekanisme apa?",
+        options: [
+          "Polling tanpa sinyal",
+          "Clock bersama wajib",
+          "Penghapusan bus",
+          "Handshaking Request–Acknowledge"
+        ],
+        correctAnswer: 3,
+        explanation: "Asynchronous timing menggunakan handshaking Request–Acknowledge."
+      },
+      {
+        id: 79,
+        question: "Apa kelemahan bus tunggal ketika perangkat bertambah?",
+        options: [
+          "Semua transfer menjadi instan",
+          "Kapasitas RAM selalu naik",
+          "Tidak membutuhkan arbitrase",
+          "Propagation delay dan bottleneck"
+        ],
+        correctAnswer: 3,
+        explanation: "Bus tunggal mengalami propagation delay dan bottleneck ketika perangkat bertambah."
+      },
+      {
+        id: 80,
+        question: "Apa karakteristik koneksi PCIe dalam modul?",
+        options: [
+          "Serial point-to-point",
+          "Paralel bersama",
+          "Bus tanpa jalur fisik",
+          "Hanya koneksi analog"
+        ],
+        correctAnswer: 0,
+        explanation: "PCIe menggunakan koneksi serial point-to-point."
+      }
+    ]
+  },
+  {
+    chapterId: 9,
+    title: "Quiz Bab 9: Arsitektur CISC dan RISC",
+    description: "Evaluasi pemahaman filosofi desain CISC dan RISC, ARM, RISC-V, serta micro-ops pada prosesor x86 modern.",
+    timeLimitMinutes: 10,
+    questions: [
+      {
+        id: 81,
+        question: "Apa latar belakang desain CISC pada era 1970-an?",
+        options: [
+          "Tidak ada kebutuhan instruksi",
+          "RAM gratis dan sangat cepat",
+          "RAM mahal dan lambat sehingga instruksi kompleks menghemat memori program",
+          "Semua program memakai GPU"
+        ],
+        correctAnswer: 2,
+        explanation: "CISC dikembangkan saat RAM mahal dan lambat sehingga instruksi kompleks menghemat memori program."
+      },
+      {
+        id: 82,
+        question: "Apa tujuan utama RISC?",
+        options: [
+          "Instruksi sederhana dan seragam untuk mendukung pipeline",
+          "Menghilangkan register",
+          "Memperbanyak instruksi kompleks",
+          "Menghilangkan memori"
+        ],
+        correctAnswer: 0,
+        explanation: "RISC menggunakan instruksi sederhana dan seragam untuk mendukung pipeline."
+      },
+      {
+        id: 83,
+        question: "Apa kepanjangan CISC?",
+        options: [
+          "Complex Internal Storage Control",
+          "Complex Instruction Set Computer",
+          "Computer Integrated System Core",
+          "Central Instruction System Control"
+        ],
+        correctAnswer: 1,
+        explanation: "CISC adalah Complex Instruction Set Computer."
+      },
+      {
+        id: 84,
+        question: "Apa kepanjangan RISC?",
+        options: [
+          "Register Integrated Storage Computer",
+          "Reduced Internal System Cache",
+          "Random Instruction System Control",
+          "Reduced Instruction Set Computer"
+        ],
+        correctAnswer: 3,
+        explanation: "RISC adalah Reduced Instruction Set Computer."
+      },
+      {
+        id: 85,
+        question: "Arsitektur yang dikenal sebagai contoh RISC pada perangkat bergerak adalah?",
+        options: [
+          "ENIAC",
+          "ARM",
+          "x86-64",
+          "IAS"
+        ],
+        correctAnswer: 1,
+        explanation: "ARM merupakan contoh arsitektur RISC pada perangkat bergerak."
+      },
+      {
+        id: 86,
+        question: "Apa karakteristik RISC-V menurut modul?",
+        options: [
+          "Arsitektur terbuka dan bebas royalti",
+          "Hanya digunakan pada HDD",
+          "Arsitektur tertutup berlisensi wajib",
+          "Tidak mendukung instruksi"
+        ],
+        correctAnswer: 0,
+        explanation: "RISC-V merupakan arsitektur terbuka dan bebas royalti."
+      },
+      {
+        id: 87,
+        question: "Apa alasan x86-64 tetap dominan pada PC dan server menurut modul?",
+        options: [
+          "Kompatibilitas perangkat lunak lawas",
+          "Tidak memiliki instruksi kompleks",
+          "Tidak menggunakan memori",
+          "Tidak memakai decoder"
+        ],
+        correctAnswer: 0,
+        explanation: "Kompatibilitas perangkat lunak lawas mendukung dominasi x86-64."
+      },
+      {
+        id: 88,
+        question: "Bagaimana CPU x86 modern menangani instruksi kompleks secara internal?",
+        options: [
+          "Menerjemahkannya menjadi micro-ops sederhana",
+          "Mengubahnya menjadi sinyal I/O saja",
+          "Menjalankan tanpa decoder",
+          "Menghapus instruksi"
+        ],
+        correctAnswer: 0,
+        explanation: "CPU x86 modern menerjemahkan instruksi kompleks menjadi micro-ops sederhana."
+      },
+      {
+        id: 89,
+        question: "Apa keuntungan efisiensi daya pada arsitektur ARM menurut modul?",
+        options: [
+          "Tidak memerlukan energi",
+          "Hanya cocok untuk mainframe",
+          "Tidak membutuhkan CPU",
+          "Cocok untuk perangkat bergerak dan IoT"
+        ],
+        correctAnswer: 3,
+        explanation: "Efisiensi daya ARM cocok untuk perangkat bergerak dan IoT."
+      },
+      {
+        id: 90,
+        question: "Dalam contoh A = A × B, apa ciri pendekatan CISC?",
+        options: [
+          "Satu instruksi kompleks dapat mewakili tugas besar",
+          "Tidak dapat mengalikan",
+          "Tidak menggunakan operand",
+          "Selalu membutuhkan lebih banyak instruksi sederhana"
+        ],
+        correctAnswer: 0,
+        explanation: "Satu instruksi CISC kompleks dapat mewakili tugas yang lebih besar."
+      }
+    ]
+  },
+  {
+    chapterId: 10,
+    title: "Quiz Bab 10: Pipeline dan Multiprosesor",
+    description: "Uji pemahaman 5 tahap pipeline RISC klasik, throughput, Power Wall, dan Taksonomi Flynn (SIMD, MIMD).",
+    timeLimitMinutes: 10,
+    questions: [
+      {
+        id: 91,
+        question: "Apa urutan lima tahap pipeline RISC klasik?",
+        options: [
+          "WB, MEM, EX, ID, IF",
+          "IF, EX, WB, ID, MEM",
+          "IF, ID, EX, MEM, WB",
+          "ID, IF, MEM, EX, WB"
+        ],
+        correctAnswer: 2,
+        explanation: "Lima tahap pipeline klasik adalah IF, ID, EX, MEM, dan WB."
+      },
+      {
+        id: 92,
+        question: "Apa fungsi tahap IF?",
+        options: [
+          "Membaca data RAM untuk LOAD",
+          "Menulis hasil ke register",
+          "Menghitung di ALU",
+          "Mengambil instruksi"
+        ],
+        correctAnswer: 3,
+        explanation: "IF mengambil instruksi dari memori."
+      },
+      {
+        id: 93,
+        question: "Apa fungsi tahap ID?",
+        options: [
+          "Menerjemahkan opcode dan membaca register",
+          "Mengambil instruksi dari memori",
+          "Menulis hasil akhir",
+          "Menghitung alamat di ALU"
+        ],
+        correctAnswer: 0,
+        explanation: "ID menerjemahkan opcode dan membaca register."
+      },
+      {
+        id: 94,
+        question: "Apa fungsi tahap EX?",
+        options: [
+          "Menulis hasil ke register",
+          "Mengambil instruksi",
+          "Menerjemahkan opcode saja",
+          "Melakukan operasi ALU atau menghitung alamat"
+        ],
+        correctAnswer: 3,
+        explanation: "EX melakukan operasi ALU atau menghitung alamat."
+      },
+      {
+        id: 95,
+        question: "Tahap yang membaca atau menulis RAM pada LOAD/STORE adalah?",
+        options: [
+          "MEM",
+          "WB",
+          "ID",
+          "IF"
+        ],
+        correctAnswer: 0,
+        explanation: "MEM mengakses memori pada instruksi LOAD atau STORE."
+      },
+      {
+        id: 96,
+        question: "Apa fungsi tahap WB?",
+        options: [
+          "Mengambil instruksi",
+          "Menyimpan hasil ke register",
+          "Mengatur clock",
+          "Membaca opcode"
+        ],
+        correctAnswer: 1,
+        explanation: "WB menulis hasil ke register."
+      },
+      {
+        id: 97,
+        question: "Apa tujuan utama instruction pipelining?",
+        options: [
+          "Menghilangkan semua hazard",
+          "Menjalankan semua tahap tanpa clock",
+          "Meningkatkan throughput melalui eksekusi tumpang tindih",
+          "Mengurangi jumlah instruksi menjadi nol"
+        ],
+        correctAnswer: 2,
+        explanation: "Pipeline meningkatkan throughput dengan menumpangtindihkan eksekusi instruksi."
+      },
+      {
+        id: 98,
+        question: "Apa batas peningkatan frekuensi clock yang disebut dalam modul?",
+        options: [
+          "Power Wall",
+          "Cache Hit",
+          "Bus Grant",
+          "Stored Program"
+        ],
+        correctAnswer: 0,
+        explanation: "Power Wall membatasi peningkatan frekuensi clock."
+      },
+      {
+        id: 99,
+        question: "Dalam taksonomi Flynn, GPU merupakan contoh apa?",
+        options: [
+          "MIMD",
+          "SIMD",
+          "MISD",
+          "SISD"
+        ],
+        correctAnswer: 1,
+        explanation: "Dalam contoh modul, GPU merupakan contoh SIMD yang mengolah banyak data dengan satu aliran instruksi."
+      },
+      {
+        id: 100,
+        question: "Apa ciri MIMD?",
+        options: [
+          "Banyak aliran instruksi dan banyak aliran data",
+          "Banyak instruksi dan satu data",
+          "Satu instruksi dan banyak data",
+          "Satu instruksi dan satu data"
+        ],
+        correctAnswer: 0,
+        explanation: "MIMD memiliki banyak aliran instruksi dan banyak aliran data."
+      }
+    ]
   }
 ];

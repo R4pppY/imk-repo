@@ -51,7 +51,7 @@
             <!-- Top Card Header: Chapter Number & Status Badge -->
             <div class="flex items-center justify-between mb-3">
               <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-sky-50 text-[#087cc1] font-bold text-xs border border-sky-100">
-                0{{ chapter.id }}
+                {{ String(chapter.id).padStart(2, '0') }}
               </span>
 
               <!-- Status Badge -->

@@ -27,7 +27,7 @@
       <div class="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-6">
         <div>
           <span class="inline-block px-3 py-1 rounded-full bg-sky-50 text-[#087cc1] text-xs font-bold uppercase tracking-wider mb-2 border border-sky-100">
-            BAB 0{{ quiz.chapterId }} • EVALUASI
+            BAB {{ String(quiz.chapterId).padStart(2, '0') }} • EVALUASI
           </span>
           <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight mb-2">
             {{ quiz.title }}

@@ -224,7 +224,7 @@ export const useProgressStore = defineStore('progress', () => {
         const completedTotal = completedCount.value
         if (completedTotal === 1) {
           await authStore.addPoints(50)
-        } else if (completedTotal === 5) {
+        } else if (completedTotal === chapters.length) {
           await authStore.addPoints(100)
         }
       } catch (err) {

@@ -6,7 +6,7 @@ Media pembelajaran interaktif berbasis web untuk mata kuliah **Arsitektur dan Or
 
 > [!IMPORTANT]
 > **Pemberitahuan Tim Pengembang:**  
-> Seluruh konten materi 5 bab (`src/content/materi/`) dan 50 soal evaluasi quiz (`src/content/quiz/quizzes.js`) bersifat statis dan telah disusun ringkas sesuai kurikulum. **Tim wajib memverifikasi kebenaran isi materi dan kunci jawaban soal sebelum pelaksanaan presentasi/demo.**
+> Seluruh konten materi 10 bab (`src/content/materi/`) dan 100 soal evaluasi quiz (`src/content/quiz/quizzes.js`) bersifat statis dan telah disusun ringkas sesuai kurikulum. **Tim wajib memverifikasi kebenaran isi materi dan kunci jawaban soal sebelum pelaksanaan presentasi/demo.**
 
 ---
 
@@ -84,8 +84,8 @@ Akses di browser: `http://localhost:4173`
 ## 📐 Keputusan Desain & Asumsi Default
 
 1. **Wajib Login**: Pengguna wajib memiliki akun dan login (tanpa guest mode) untuk memastikan progres bab, riwayat pengerjaan quiz, dan perolehan badge tersimpan di database pengguna.
-2. **Quiz Tersusun per Bab**: Masing-masing dari 5 bab materi memiliki quiz evaluasi tersendiri (10 soal per bab, total 50 butir soal).
-3. **Pembukaan Bab Bebas**: Seluruh 5 bab materi bebas dibuka kapan saja tanpa harus berurutan, memberikan kebebasan eksplorasi bagi mahasiswa.
+2. **Quiz Tersusun per Bab**: Masing-masing dari 10 bab materi memiliki quiz evaluasi tersendiri (10 soal per bab, total 100 butir soal).
+3. **Pembukaan Bab Bebas**: Seluruh 10 bab materi bebas dibuka kapan saja tanpa harus berurutan, memberikan kebebasan eksplorasi bagi mahasiswa.
 4. **Aturan Pembukaan Quiz**: Quiz suatu bab berstatus **Terkunci** dan baru **Terbuka** setelah pengguna menekan tombol **"Tandai Selesai"** pada bab terkait (selaras dengan HTA 1.1.5.3).
 5. **Fitur Stretch**: Login Google, reset password via email/OTP tidak diimplementasikan pada fase ini dan disiapkan modal informatif yang ramah.
 
@@ -100,10 +100,10 @@ project-imk-repo/
 │   ├── assets/                # Aset gambar dan gaya
 │   ├── components/            # Komponen reusable (Button, Card, Modal, ProgressBar, Sidebar, BottomNav, Navbar, StatusState)
 │   ├── content/
-│   │   ├── chapters.js        # Metadata 5 bab materi
-│   │   ├── materi/            # File teks materi Markdown (bab-1.md s/d bab-5.md)
+│   │   ├── chapters.js        # Metadata 10 bab materi
+│   │   ├── materi/            # File teks materi Markdown (bab-1.md s/d bab-10.md)
 │   │   └── quiz/
-│   │       └── quizzes.js     # Bank 50 butir soal pilihan ganda & pembahasan
+│   │       └── quizzes.js     # Bank 100 butir soal pilihan ganda & pembahasan
 │   ├── lib/
 │   │   └── supabase.js        # Inisialisasi klien Supabase
 │   ├── router/

@@ -25,7 +25,7 @@
           <!-- Quiz Selesai -->
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 text-center">
             <span class="text-xl sm:text-2xl font-mono font-extrabold text-[#087cc1] block">
-              0{{ quizStore.completedQuizzesCount }}
+              {{ String(quizStore.completedQuizzesCount).padStart(2, '0') }}
             </span>
             <span class="text-[11px] font-semibold text-slate-500 block mt-0.5">Quiz selesai</span>
           </div>
@@ -41,7 +41,7 @@
           <!-- Badge -->
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 text-center">
             <span class="text-xl sm:text-2xl font-mono font-extrabold text-emerald-600 block">
-              0{{ quizStore.badges.length }}
+              {{ String(quizStore.badges.length).padStart(2, '0') }}
             </span>
             <span class="text-[11px] font-semibold text-slate-500 block mt-0.5">Badge</span>
           </div>
